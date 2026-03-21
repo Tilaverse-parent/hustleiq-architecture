@@ -1,0 +1,29 @@
+{
+  "name": "hustleiq-architecture",
+  "version": "1.0.0",
+  "description": "HustleIQ Ultra Architecture — $10B Blueprint. The complete technical and business architecture for the world's first Entrepreneurial Operating System.",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "start": "npx serve . -p 3000",
+    "lint": "echo 'Static site — no lint step required'",
+    "build": "echo 'Static site — no build step required'"
+  },
+  "devDependencies": {
+    "serve": "^14.2.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "hustleiq",
+    "entrepreneurship",
+    "ai-platform",
+    "gig-economy",
+    "architecture",
+    "blueprint",
+    "startup"
+  ],
+  "author": "HustleIQ Team",
+  "license": "UNLICENSED"
+}

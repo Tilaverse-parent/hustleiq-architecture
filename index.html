@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HustleIQ Ultra — The complete $10B architectural blueprint for the world's first Entrepreneurial Operating System targeting 1.1 billion gig workers globally.">
+<meta name="keywords" content="HustleIQ, entrepreneurial intelligence, startup architecture, AI platform, hustle economy">
+<meta property="og:title" content="HustleIQ Ultra Architecture — $10B Blueprint">
+<meta property="og:description" content="The complete technical and business architecture for HustleIQ: the Entrepreneurial Operating System for 1.1B global hustlers.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04060f">
+<title>HustleIQ Ultra — $10B Architecture Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════ TOKENS ═══════════════════════ */
+:root {
+  --bg:       #04060f;
+  --bg2:      #080d1a;
+  --bg3:      #0c1225;
+  --electric: #00e5ff;
+  --gold:     #f5c842;
+  --coral:    #ff5f57;
+  --green:    #00e676;
+  --purple:   #7c4dff;
+  --white:    #f0f4ff;
+  --dim:      #8090b8;
+  --muted:    #4a5578;
+  --border:   rgba(0,229,255,0.12);
+  --border2:  rgba(245,200,66,0.15);
+  --glow:     0 0 30px rgba(0,229,255,0.15);
+  --glow-gold:0 0 30px rgba(245,200,66,0.15);
+  --radius:   4px;
+  --sidebar-w: 260px;
+}
+
+/* ═══════════════════════ RESET ═══════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'JetBrains Mono', monospace;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════════════ SCROLLBAR ═══════════════════════ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #1e2a3a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2a3a50; }
+
+/* ═══════════════════════ APP SHELL ═══════════════════════ */
+.app { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+/* ═══════════════════════ TOP NAV (mobile) ═══════════════════════ */
+.topnav {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: rgba(4,6,15,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 200;
+  padding: 0 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topnav-brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--electric), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hamburger {
+  width: 36px; height: 36px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.hamburger:hover { border-color: var(--electric); }
+.hamburger span {
+  display: block;
+  width: 16px; height: 1.5px;
+  background: var(--dim);
+  transition: all 0.25s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px,4.5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px,-4.5px); }
+
+/* Overlay for mobile sidebar */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4,6,15,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 149;
+}
+.sidebar-overlay.visible { display: block; }
+
+/* ═══════════════════════ SIDEBAR ═══════════════════════ */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  z-index: 150;
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+.sidebar-logo {
+  padding: 32px 28px 24px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.sidebar-logo h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--electric), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.sidebar-logo .logo-sub {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.sidebar-nav {
+  padding: 16px 0;
+  flex: 1;
+}
+
+.nav-section-label {
+  font-size: 8px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 16px 28px 8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 28px;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  color: var(--dim);
+  cursor: pointer;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--white);
+  background: rgba(0,229,255,0.04);
+  border-left-color: rgba(0,229,255,0.3);
+}
+
+.nav-link.active {
+  color: var(--electric);
+  background: rgba(0,229,255,0.06);
+  border-left-color: var(--electric);
+  font-weight: 600;
+}
+
+.nav-link.active.gold {
+  color: var(--gold);
+  background: rgba(245,200,66,0.06);
+  border-left-color: var(--gold);
+}
+
+.nav-icon {
+  font-size: 14px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 8px;
+  letter-spacing: 1px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(0,229,255,0.1);
+  color: var(--electric);
+  border: 1px solid var(--border);
+  text-transform: uppercase;
+}
+
+.nav-badge.gold-badge {
+  background: rgba(245,200,66,0.1);
+  color: var(--gold);
+  border-color: var(--border2);
+}
+
+.nav-badge.green-badge {
+  background: rgba(0,230,118,0.1);
+  color: var(--green);
+  border-color: rgba(0,230,118,0.15);
+}
+
+.sidebar-footer {
+  padding: 20px 28px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.sidebar-footer-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+
+.sidebar-footer-lbl {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ═══════════════════════ MAIN CONTENT ═══════════════════════ */
+.main {
+  flex: 1;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════ SECTION LAYOUT ═══════════════════════ */
+.section {
+  display: none;
+  padding: 60px 64px;
+  min-height: 100vh;
+  animation: fadeSection 0.35s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeSection {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ═══════════════════════ PAGE HEADER ═══════════════════════ */
+.page-header {
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header .section-tag {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--electric);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-header .section-tag::before {
+  content: '';
+  display: block;
+  width: 20px; height: 1px;
+  background: var(--electric);
+}
+
+.page-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(26px, 3.5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.page-header h1 em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--electric), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'Instrument Serif', serif;
+}
+
+.page-header .lead {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--dim);
+  max-width: 720px;
+}
+
+/* ═══════════════════════ CALLOUTS ═══════════════════════ */
+.callout {
+  background: rgba(0,229,255,0.04);
+  border-left: 3px solid var(--electric);
+  padding: 20px 24px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 24px 0;
+  font-size: 13px;
+  color: var(--dim);
+  line-height: 1.85;
+}
+.callout strong { color: var(--electric); }
+.callout.gold   { background: rgba(245,200,66,0.04); border-left-color: var(--gold); }
+.callout.gold strong { color: var(--gold); }
+.callout.green  { background: rgba(0,230,118,0.04); border-left-color: var(--green); }
+.callout.green strong { color: var(--green); }
+.callout.coral  { background: rgba(255,95,87,0.04); border-left-color: var(--coral); }
+
+/* ═══════════════════════ STAT GRID ═══════════════════════ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.stat-block {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 24px 20px;
+  border-radius: var(--radius);
+  text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.stat-block:hover { border-color: rgba(0,229,255,0.2); transform: translateY(-2px); }
+
+.stat-value {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(24px, 4vw, 44px);
+  font-weight: 800;
+  color: var(--electric);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-value.gold   { color: var(--gold); }
+.stat-value.green  { color: var(--green); }
+.stat-value.purple { color: #a988ff; }
+.stat-value.coral  { color: var(--coral); }
+
+.stat-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════ CARD GRIDS ═══════════════════════ */
+.card-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+.card-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--electric), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover {
+  border-color: rgba(0,229,255,0.25);
+  transform: translateY(-3px);
+  box-shadow: var(--glow);
+}
+
+.card:hover::before { opacity: 1; }
+
+.card.gold-card  { border-color: var(--border2); }
+.card.gold-card:hover { border-color: rgba(245,200,66,0.35); box-shadow: var(--glow-gold); }
+.card.gold-card::before { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+.card-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+  letter-spacing: -0.2px;
+}
+
+.card-desc {
+  font-size: 12px;
+  line-height: 1.85;
+  color: #6b7aaa;
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 2px;
+  margin-top: 14px;
+  border: 1px solid;
+}
+.tag-cyan   { color: var(--electric); border-color: rgba(0,229,255,0.3); }
+.tag-gold   { color: var(--gold);     border-color: rgba(245,200,66,0.3); }
+.tag-green  { color: var(--green);    border-color: rgba(0,230,118,0.3); }
+.tag-coral  { color: var(--coral);    border-color: rgba(255,95,87,0.3); }
+.tag-purple { color: var(--purple);   border-color: rgba(124,77,255,0.3); }
+
+/* ═══════════════════════ SECTION TITLE ═══════════════════════ */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  margin-top: 48px;
+}
+
+.section-header:first-child { margin-top: 0; }
+
+.sh-tag {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--electric);
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.sh-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(18px, 2.5vw, 28px);
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* ═══════════════════════ ARCHITECTURE DIAGRAM ═══════════════════════ */
+.arch-diagram {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px;
+  margin-bottom: 30px;
+  overflow-x: auto;
+}
+
+.arch-layer {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.layer-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.layer-content {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.arch-node {
+  flex: 1;
+  min-width: 110px;
+  padding: 12px 14px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.arch-node:hover { transform: scale(1.03); }
+
+.node-cyan   { background: rgba(0,229,255,0.07);   border: 1px solid rgba(0,229,255,0.22);   color: var(--electric); }
+.node-gold   { background: rgba(245,200,66,0.07);  border: 1px solid rgba(245,200,66,0.22);  color: var(--gold); }
+.node-purple { background: rgba(124,77,255,0.07);  border: 1px solid rgba(124,77,255,0.22);  color: #a988ff; }
+.node-green  { background: rgba(0,230,118,0.07);   border: 1px solid rgba(0,230,118,0.22);   color: var(--green); }
+.node-coral  { background: rgba(255,95,87,0.07);   border: 1px solid rgba(255,95,87,0.22);   color: var(--coral); }
+.node-white  { background: rgba(240,244,255,0.04); border: 1px solid rgba(240,244,255,0.12); color: var(--white); }
+
+.arch-divider {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-left: 40px;
+  opacity: 0.4;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.arch-divider::before {
+  content: '';
+  flex: 1;
+  height: 1px;
+  border-top: 1px dashed var(--muted);
+  opacity: 0.3;
+}
+
+/* ═══════════════════════ API ITEMS ═══════════════════════ */
+.api-group { margin-bottom: 36px; }
+
+.api-group-label {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.api-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  transition: all 0.2s;
+}
+
+.api-item:hover { border-color: rgba(0,229,255,0.25); background: rgba(0,229,255,0.02); }
+
+.api-method {
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-weight: 700;
+  min-width: 52px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.method-get  { background: rgba(0,230,118,0.12); color: var(--green);    border: 1px solid rgba(0,230,118,0.2); }
+.method-post { background: rgba(0,229,255,0.12); color: var(--electric); border: 1px solid rgba(0,229,255,0.2); }
+.method-put  { background: rgba(245,200,66,0.12); color: var(--gold);    border: 1px solid rgba(245,200,66,0.2); }
+.method-del  { background: rgba(255,95,87,0.12);  color: var(--coral);   border: 1px solid rgba(255,95,87,0.2); }
+.method-ws   { background: rgba(124,77,255,0.12); color: #a988ff;        border: 1px solid rgba(124,77,255,0.2); }
+
+.api-path { font-size: 12px; color: var(--white); flex: 1; min-width: 0; word-break: break-all; }
+.api-desc { font-size: 10px; color: var(--muted); text-align: right; flex-shrink: 0; max-width: 240px; }
+
+/* ═══════════════════════ REVENUE TABLE ═══════════════════════ */
+.table-wrap { overflow-x: auto; margin-bottom: 24px; }
+
+.rev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 680px;
+}
+
+.rev-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+  background: var(--bg3);
+}
+
+.rev-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--white);
+  vertical-align: middle;
+}
+
+.rev-table tbody tr { transition: background 0.15s; }
+.rev-table tbody tr:hover td { background: rgba(0,229,255,0.03); }
+.rev-table .tier-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; }
+
+.rev-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--electric), var(--gold));
+  margin-top: 4px;
+  transition: width 0.6s ease;
+}
+
+/* ═══════════════════════ MOAT GRID ═══════════════════════ */
+.moat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.moat-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.moat-item:hover { border-color: rgba(0,229,255,0.25); transform: translateY(-2px); }
+
+.moat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--electric);
+  opacity: 0.2;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 44px;
+}
+
+.moat-text h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.moat-text p {
+  font-size: 11px;
+  color: #6b7aaa;
+  line-height: 1.75;
+}
+
+/* ═══════════════════════ TIMELINE ═══════════════════════ */
+.timeline { position: relative; padding-left: 28px; }
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--electric), var(--gold), var(--green), var(--purple), var(--coral), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 44px 40px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -5px; top: 4px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+}
+
+.timeline-dot.cyan   { background: var(--electric); box-shadow: 0 0 10px var(--electric); }
+.timeline-dot.gold   { background: var(--gold);     box-shadow: 0 0 10px var(--gold); }
+.timeline-dot.green  { background: var(--green);    box-shadow: 0 0 10px var(--green); }
+.timeline-dot.purple { background: #a988ff;         box-shadow: 0 0 10px #a988ff; }
+.timeline-dot.coral  { background: var(--coral);    box-shadow: 0 0 10px var(--coral); }
+
+.timeline-phase {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.timeline-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.timeline-target {
+  font-size: 11px;
+  color: var(--green);
+  margin-bottom: 16px;
+  letter-spacing: 0.3px;
+}
+
+.timeline-items { list-style: none; }
+
+.timeline-items li {
+  font-size: 12px;
+  color: #6b7aaa;
+  padding: 4px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.6;
+}
+
+.timeline-items li::before {
+  content: '→';
+  color: var(--electric);
+  opacity: 0.4;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ═══════════════════════ AI PIPELINE ═══════════════════════ */
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  overflow-x: auto;
+}
+
+.pipeline-col { min-width: 140px; }
+
+.pipeline-col-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ═══════════════════════ HHS SCORE ═══════════════════════ */
+.hhs-widget {
+  background: linear-gradient(135deg, var(--bg2), var(--bg3));
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hhs-widget::after {
+  content: 'HHS';
+  position: absolute;
+  bottom: -10px; right: 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  color: rgba(245,200,66,0.04);
+  pointer-events: none;
+}
+
+.hhs-ring {
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold) 0% 78%, var(--bg3) 78% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  position: relative;
+}
+
+.hhs-ring::before {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: var(--bg2);
+}
+
+.hhs-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hhs-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.hhs-max { font-size: 10px; color: var(--muted); }
+.hhs-status { font-size: 11px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; }
+.hhs-update { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+/* Dimension bars */
+.hhs-dims { margin-top: 20px; display: flex; flex-direction: column; gap: 9px; text-align: left; }
+
+.dim-row { display: flex; align-items: center; gap: 8px; }
+
+.dim-name { font-size: 10px; color: var(--muted); width: 130px; flex-shrink: 0; }
+
+.dim-bar-wrap { flex: 1; height: 3px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
+
+.dim-bar { height: 100%; border-radius: 2px; }
+
+.dim-score { font-size: 10px; color: var(--white); width: 24px; text-align: right; }
+
+/* ═══════════════════════ TECH PILL ═══════════════════════ */
+.tech-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+.tech-pill {
+  font-size: 10px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid;
+  letter-spacing: 0.5px;
+  transition: all 0.15s;
+}
+
+.tech-pill:hover { transform: translateY(-1px); }
+
+.tp-cyan   { color: var(--electric); border-color: rgba(0,229,255,0.25); background: rgba(0,229,255,0.06); }
+.tp-gold   { color: var(--gold);     border-color: rgba(245,200,66,0.25); background: rgba(245,200,66,0.06); }
+.tp-green  { color: var(--green);    border-color: rgba(0,230,118,0.25); background: rgba(0,230,118,0.06); }
+.tp-purple { color: #a988ff;         border-color: rgba(124,77,255,0.25); background: rgba(124,77,255,0.06); }
+.tp-coral  { color: var(--coral);    border-color: rgba(255,95,87,0.25); background: rgba(255,95,87,0.06); }
+.tp-white  { color: var(--white);    border-color: rgba(240,244,255,0.15); background: rgba(240,244,255,0.04); }
+
+/* ═══════════════════════ COMPARISON TABLE ═══════════════════════ */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 24px;
+}
+
+.compare-table th {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg3);
+}
+
+.compare-table th:first-child { color: var(--muted); font-weight: 400; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; }
+.compare-table th.ours { color: var(--electric); }
+.compare-table th.theirs { color: var(--muted); }
+
+.compare-table td {
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--dim);
+  vertical-align: middle;
+}
+
+.compare-table td:first-child { color: var(--white); font-weight: 500; font-size: 11px; }
+.compare-table td.ours { color: var(--green); }
+.compare-table td.theirs { color: var(--muted); }
+
+.compare-table tbody tr:hover td { background: rgba(0,229,255,0.02); }
+
+.check { color: var(--green); font-size: 14px; }
+.cross { color: var(--coral); font-size: 14px; }
+.partial { color: var(--gold); font-size: 14px; }
+
+/* ═══════════════════════ PROGRESS BAR ═══════════════════════ */
+.bar-wrap { height: 4px; background: var(--bg3); border-radius: 2px; overflow: hidden; margin-top: 4px; }
+.bar { height: 100%; border-radius: 2px; }
+.bar-cyan  { background: linear-gradient(90deg, var(--electric), #00a8ff); }
+.bar-gold  { background: linear-gradient(90deg, var(--gold), #f0a020); }
+.bar-green { background: var(--green); }
+
+/* ═══════════════════════ DETAIL ROWS ═══════════════════════ */
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 12px;
+  gap: 16px;
+}
+
+.detail-row:last-child { border-bottom: none; }
+.detail-label { color: var(--dim); flex: 1; }
+.detail-value { color: var(--white); font-weight: 500; text-align: right; }
+.detail-value.cyan { color: var(--electric); }
+.detail-value.gold { color: var(--gold); }
+.detail-value.green { color: var(--green); }
+
+/* ═══════════════════════ RISK MATRIX ═══════════════════════ */
+.risk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+
+.risk-item:hover { border-color: rgba(0,229,255,0.2); }
+
+.risk-level {
+  flex-shrink: 0;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  border: 1px solid;
+  margin-top: 2px;
+}
+
+.risk-low  { color: var(--green);    border-color: rgba(0,230,118,0.3); background: rgba(0,230,118,0.08); }
+.risk-med  { color: var(--gold);     border-color: rgba(245,200,66,0.3); background: rgba(245,200,66,0.08); }
+.risk-high { color: var(--coral);    border-color: rgba(255,95,87,0.3);  background: rgba(255,95,87,0.08); }
+
+.risk-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 5px; }
+.risk-desc { font-size: 11px; color: #6b7aaa; line-height: 1.7; }
+
+/* ═══════════════════════ TWO COLUMN ═══════════════════════ */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 24px; }
+
+/* ═══════════════════════ SCROLL PROGRESS ═══════════════════════ */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--electric), var(--gold));
+  z-index: 1000;
+  width: 0%;
+  transition: width 0.1s;
+}
+
+/* ═══════════════════════ BACK TO TOP ═══════════════════════ */
+.back-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 40px; height: 40px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--dim);
+  transition: all 0.2s;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+.back-top.visible {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+
+.back-top:hover {
+  border-color: var(--electric);
+  color: var(--electric);
+  box-shadow: var(--glow);
+}
+
+/* ═══════════════════════ RESPONSIVE ═══════════════════════ */
+@media (max-width: 1024px) {
+  .two-col  { grid-template-columns: 1fr; }
+  .three-col { grid-template-columns: 1fr 1fr; }
+  .section  { padding: 48px 40px; }
+  .pipeline-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .topnav { display: flex; }
+
+  .sidebar {
+    position: fixed;
+    top: 56px; left: 0;
+    height: calc(100vh - 56px);
+    transform: translateX(-100%);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.4);
+  }
+
+  .sidebar.open { transform: translateX(0); }
+
+  .main { padding-top: 56px; }
+
+  .section {
+    padding: 32px 20px;
+    min-height: auto;
+  }
+
+  .page-header { margin-bottom: 32px; }
+
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .card-grid-2,
+  .card-grid-3,
+  .card-grid-4 { grid-template-columns: 1fr; }
+
+  .moat-grid { grid-template-columns: 1fr; }
+
+  .three-col { grid-template-columns: 1fr; }
+
+  .arch-diagram { padding: 20px 16px; }
+
+  .arch-node { min-width: 90px; font-size: 10px; padding: 10px; }
+
+  .api-item { flex-wrap: wrap; gap: 8px; }
+  .api-desc { text-align: left; max-width: 100%; }
+
+  .back-top { bottom: 20px; right: 16px; }
+
+  .rev-table { font-size: 11px; }
+  .rev-table th, .rev-table td { padding: 10px 12px; }
+}
+
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .section { padding: 24px 16px; }
+  .arch-node { font-size: 9px; min-width: 80px; }
+  .hhs-dims { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll progress indicator -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Back to top -->
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<!-- ══════════ MOBILE TOP NAV ══════════ -->
+<nav class="topnav" aria-label="Mobile navigation">
+  <div class="topnav-brand">HustleIQ</div>
+  <div class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Sidebar overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ══════════════════════════════════
+     APP SHELL
+══════════════════════════════════ -->
+<div class="app">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="sidebar" id="sidebar" aria-label="Section navigation">
+    <div class="sidebar-logo">
+      <h2>HustleIQ Ultra</h2>
+      <div class="logo-sub"><span class="live-dot"></span>Architecture Blueprint v3.0</div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <div class="nav-section-label">Overview</div>
+
+      <a class="nav-link active" onclick="showSection('overview')" data-section="overview">
+        <span class="nav-icon">◈</span>
+        What is HustleIQ
+        <span class="nav-badge gold-badge">$10B</span>
+      </a>
+
+      <a class="nav-link" onclick="showSection('market')" data-section="market">
+        <span class="nav-icon">🌍</span>
+        Market Opportunity
+      </a>
+
+      <a class="nav-link" onclick="showSection('product')" data-section="product">
+        <span class="nav-icon">◑</span>
+        Core Modules
+      </a>
+
+      <div class="nav-section-label">Technical</div>
+
+      <a class="nav-link" onclick="showSection('architecture')" data-section="architecture">
+        <span class="nav-icon">⊞</span>
+        System Architecture
+      </a>
+
+      <a class="nav-link" onclick="showSection('aistack')" data-section="aistack">
+        <span class="nav-icon">🧠</span>
+        AI Intelligence Stack
+      </a>
+
+      <a class="nav-link" onclick="showSection('api')" data-section="api">
+        <span class="nav-icon">⚡</span>
+        API Design
+      </a>
+
+      <div class="nav-section-label">Business</div>
+
+      <a class="nav-link" onclick="showSection('revenue')" data-section="revenue">
+        <span class="nav-icon">▲</span>
+        Revenue Engine
+        <span class="nav-badge green-badge">$1.7B ARR</span>
+      </a>
+
+      <a class="nav-link" onclick="showSection('moat')" data-section="moat">
+        <span class="nav-icon">🔒</span>
+        $10B Moat Strategy
+      </a>
+
+      <a class="nav-link" onclick="showSection('competition')" data-section="competition">
+        <span class="nav-icon">⊙</span>
+        Competitive Analysis
+      </a>
+
+      <a class="nav-link" onclick="showSection('risks')" data-section="risks">
+        <span class="nav-icon">◇</span>
+        Risk Framework
+      </a>
+
+      <div class="nav-section-label">Execution</div>
+
+      <a class="nav-link gold" onclick="showSection('roadmap')" data-section="roadmap">
+        <span class="nav-icon">🚀</span>
+        60-Month Roadmap
+      </a>
+
+      <a class="nav-link" onclick="showSection('team')" data-section="team">
+        <span class="nav-icon">✦</span>
+        Team & Hiring
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-val">$10,000,000,000</div>
+      <div class="sidebar-footer-lbl">Target Valuation · Year 8</div>
+    </div>
+  </aside>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <main class="main" id="mainContent">
+
+    <!-- ═══════════════ OVERVIEW ═══════════════ -->
+    <section class="section active" id="section-overview">
+      <div class="page-header">
+        <div class="section-tag">Overview</div>
+        <h1>What Makes HustleIQ<br>a <em>$10 Billion Company</em></h1>
+        <p class="lead">HustleIQ is not a productivity tool. It is the world's first <strong style="color:var(--white)">Entrepreneurial Operating System (EOS)</strong> — a data infrastructure layer for 1.1 billion gig workers, freelancers, and micro-founders who collectively generate $5.4 trillion annually, yet remain entirely underserved by enterprise-grade intelligence. We are building the Bloomberg Terminal for the hustle economy.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-block">
+          <div class="stat-value">1.1B</div>
+          <div class="stat-label">TAM — Global Hustlers</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value gold">$5.4T</div>
+          <div class="stat-label">Annual Economic Output</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value green">$47B</div>
+          <div class="stat-label">Serviceable Market (SAM)</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value purple">$2.3B</div>
+          <div class="stat-label">SOM — Year 5 Target</div>
+        </div>
+      </div>
+
+      <div class="callout gold">
+        <strong>Investment Thesis:</strong> Bloomberg Terminal serves 330,000 finance professionals at $27K/user/year — a $6B ARR business. HustleIQ's addressable base is 3,300× larger. Even at 2% penetration with $50/user/year = <strong>$1.1B ARR</strong>. At a conservative 10× ARR multiple = <strong>$11B valuation</strong>.
+      </div>
+
+      <div class="section-header">
+        <span class="sh-tag">Core Value Props</span>
+        <span class="sh-title">Six Pillars of the Platform</span>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="card gold-card">
+          <span class="card-icon">🧠</span>
+          <div class="card-title">Intelligence Layer</div>
+          <div class="card-desc">Not a dashboard — a cognitive engine. HustleIQ ingests behavioral, financial, and market data to produce predictive intelligence that no competitor can replicate without years of proprietary data accumulation. The Hustle Health Score is our FICO equivalent.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-gold">Proprietary AI</span>
+            <span class="tech-pill tp-gold">HHS Algorithm</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌐</span>
+          <div class="card-title">Network Effects Engine</div>
+          <div class="card-desc">Every new user strengthens the model. More hustle data → better opportunity scoring → more accurate predictions → more value per user. This data flywheel moat mirrors how Bloomberg and LinkedIn achieved category dominance that has proven impossible to dislodge.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-cyan">Data Flywheel</span>
+            <span class="tech-pill tp-cyan">Network Moat</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🏛️</span>
+          <div class="card-title">Infrastructure Play</div>
+          <div class="card-desc">The $10B unlock is B2B2C. Banks, governments, NGOs, and accelerators pay $500K–$5M/year to deploy HustleIQ as entrepreneurial infrastructure for entire populations. One government contract serving 50M citizens = $500M in annual revenue.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-green">Enterprise B2B</span>
+            <span class="tech-pill tp-green">Govt Contracts</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-icon">💰</span>
+          <div class="card-title">Funding Marketplace</div>
+          <div class="card-desc">HustleIQ becomes the match-making layer between 1.1B entrepreneurs and $400B in annual SME lending, grants, and angel capital. At 1% rake on routed funding: routing $50B/year = <strong style="color:var(--gold)">$500M annual revenue from a single stream</strong>. Stripe does this at 2.9%.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-gold">Marketplace</span>
+            <span class="tech-pill tp-gold">Take Rate</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-icon">📊</span>
+          <div class="card-title">Data Monetization</div>
+          <div class="card-desc">Anonymized, aggregated hustle economy data is the most valuable B2B dataset that doesn't exist yet. Sold to hedge funds, central banks, market researchers, and policy makers at $50K–$500K per license annually. A dataset with no substitute.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-purple">Data Intelligence</span>
+            <span class="tech-pill tp-purple">B2B Licensing</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔗</span>
+          <div class="card-title">API Ecosystem</div>
+          <div class="card-desc">The Hustle Health Score and Predictive AI exposed as APIs. Any fintech, bank, or HR platform can embed HustleIQ intelligence in 4 lines of code. Usage-based revenue while simultaneously expanding the data network and brand presence.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-cyan">API-First</span>
+            <span class="tech-pill tp-cyan">Usage-Based</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:32px;">
+        <strong>Why now?</strong> The gig economy reached $5.4T in 2024. 78% of gig workers have no access to formal financial or business intelligence tools. AI capabilities (LLMs, RAG, time-series forecasting) have reached sufficient maturity for affordable deployment. Mobile penetration in Africa and South-East Asia — our primary growth markets — crossed 80% in 2023. The infrastructure, market, and technology have converged.
+      </div>
+    </section>
+
+    <!-- ═══════════════ MARKET ═══════════════ -->
+    <section class="section" id="section-market">
+      <div class="page-header">
+        <div class="section-tag">Market Opportunity</div>
+        <h1>The $5.4 Trillion<br><em>Untapped Market</em></h1>
+        <p class="lead">The global hustle economy generates more GDP than the entire UK — yet no company has built intelligence infrastructure for it. This is the largest unserved B2B data market in existence.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-block">
+          <div class="stat-value gold">$5.4T</div>
+          <div class="stat-label">Global Gig Economy Output</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value">47%</div>
+          <div class="stat-label">US Workers in Gig Economy</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value green">340M</div>
+          <div class="stat-label">Gig Workers in Africa + Asia</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value coral">$400B</div>
+          <div class="stat-label">Annual SME Lending Gap</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="sh-tag">Geographic Markets</span>
+        <span class="sh-title">Primary Expansion Markets</span>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="card">
+          <span class="card-icon">🌍</span>
+          <div class="card-title">West Africa — Launch Market</div>
+          <div class="card-desc">Nigeria alone has 40M+ micro-entrepreneurs. Lagos is the fastest-growing tech city in Africa. The WhatsApp-first economy, mobile money adoption (M-Pesa, OPay), and 180M mobile subscribers create a native digital commerce ecosystem primed for intelligence tooling.</div>
+          <div class="card-tag tag-green">Priority Market</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🇮🇳</span>
+          <div class="card-title">India — Scale Market</div>
+          <div class="card-desc">220M+ informal entrepreneurs. India Stack (UPI, DigiLocker, GSTN) provides data infrastructure that HustleIQ can integrate with. The Government's MSME agenda creates natural enterprise sales channels. Tier-2 and Tier-3 city markets are completely underserved.</div>
+          <div class="card-tag tag-cyan">Year 2 Expansion</div>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌎</span>
+          <div class="card-title">Latin America — Growth Market</div>
+          <div class="card-desc">Brazil and Mexico have 80M+ independent workers. Nubank's growth proves digital financial products achieve massive scale here. The informal economy is 40%+ of GDP. Fintech infrastructure is maturing fast. Strong creator and side-hustle culture alignment.</div>
+          <div class="card-tag tag-gold">Year 3 Expansion</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="sh-tag">TAM Breakdown</span>
+        <span class="sh-title">Market Sizing Model</span>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-title" style="margin-bottom:20px;">Bottom-Up Revenue Calculation</div>
+        <div class="detail-row">
+          <span class="detail-label">Total Addressable — Global Gig Workers</span>
+          <span class="detail-value">1,100,000,000</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Serviceable Addressable — Digital-first markets</span>
+          <span class="detail-value">340,000,000</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Serviceable Obtainable — Year 5 target</span>
+          <span class="detail-value cyan">16,000,000</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Average Revenue Per User — blended</span>
+          <span class="detail-value gold">$144/year</span>
+        </div>
+        <div class="detail-row" style="border-top:1px solid var(--border);padding-top:16px;margin-top:4px;">
+          <span class="detail-label" style="color:var(--white);font-weight:600;">Year 5 ARR Target (SOM × ARPU)</span>
+          <span class="detail-value green" style="font-size:16px;font-family:'Syne',sans-serif;font-weight:800;">$2.3B ARR</span>
+        </div>
+      </div>
+
+      <div class="callout gold">
+        <strong>Investor Comparable — Veritas:</strong> Veritas Capital acquired DXC Technology's healthcare IT business for $5B in 2021. HustleIQ is building the equivalent infrastructure layer for the entrepreneur economy — the difference is our market is 50× larger.
+      </div>
+    </section>
+
+    <!-- ═══════════════ PRODUCT ═══════════════ -->
+    <section class="section" id="section-product">
+      <div class="page-header">
+        <div class="section-tag">Core Modules</div>
+        <h1>Six Intelligence<br><em>Modules</em></h1>
+        <p class="lead">Each module is a standalone revenue center that works independently and becomes exponentially more powerful when combined. Together they form an Entrepreneurial Operating System no single user can afford to leave.</p>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="card">
+          <span class="card-icon">🧭</span>
+          <div class="card-title">Module 01 — Opportunity Intelligence Engine</div>
+          <div class="card-desc">
+            Continuously scans 20+ real-time data sources for emerging profitable niches. Each opportunity is scored across four dimensions using our proprietary Demand × Competition × Scalability × Fit matrix.
+            <br><br>
+            <strong style="color:var(--white)">Data Sources:</strong> Google Trends, Reddit (800+ subreddits), Product Hunt launches, Upwork job postings, Amazon BSR movements, App Store rankings, marketplace listings, patent filings.
+            <br><br>
+            <strong style="color:var(--white)">Sample Output:</strong>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:14px;margin-top:12px;font-size:11px;line-height:2.2;">
+              <span style="color:var(--electric)">Opportunity:</span> AI Resume Optimization Service<br>
+              <span style="color:var(--gold)">Demand Score:</span> 8.7 &nbsp;&nbsp;<span style="color:var(--green)">Revenue Potential:</span> $8,000/mo<br>
+              <span style="color:var(--coral)">Competition:</span> Low (5.2) &nbsp;&nbsp;<span style="color:#a988ff">Startup Capital:</span> $0–$100<br>
+              <span style="color:var(--muted)">Time to First Revenue:</span> 7–14 days
+            </div>
+          </div>
+          <div class="tech-pills" style="margin-top:16px;">
+            <span class="tech-pill tp-cyan">RAG Pipeline</span>
+            <span class="tech-pill tp-cyan">LLM Scoring</span>
+            <span class="tech-pill tp-cyan">Real-Time</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">📐</span>
+          <div class="card-title">Module 02 — Business Model Generator</div>
+          <div class="card-desc">
+            Takes any raw idea and generates a complete, investor-grade business model canvas in under 90 seconds. Powered by Claude Sonnet with structured Pydantic output enforcement — every response is typed, validated, and consistent.
+            <br><br>
+            <strong style="color:var(--white)">Outputs include:</strong> Value proposition, customer segments, revenue streams, pricing strategy, cost structure, key activities, channel strategy, MVP definition, 12-month revenue projection, and competitive differentiation.
+            <br><br>
+            The generator is trained on 50,000+ successful business models across 120 industries and adjusts outputs based on the user's capital, skills, and location.
+          </div>
+          <div class="tech-pills" style="margin-top:16px;">
+            <span class="tech-pill tp-gold">Claude API</span>
+            <span class="tech-pill tp-gold">Pydantic Schema</span>
+            <span class="tech-pill tp-gold">Structured Output</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🗺️</span>
+          <div class="card-title">Module 03 — Hustle Strategy Engine</div>
+          <div class="card-desc">
+            Personalized strategy generation anchored to the user's actual constraints: capital available, hours per week, existing skills, and target income. Produces a 30/60/90-day execution roadmap with daily task breakdowns, prioritized by ROI per hour invested.
+            <br><br>
+            <strong style="color:var(--white)">Example:</strong><br>
+            <em style="color:var(--muted)">Input:</em> "I have $200, 10 hours/week, and know how to use Canva"<br>
+            <em style="color:var(--electric)">Output:</em> Full launch strategy → MVP in 3 days → first $500 in 14 days → $2,000/month in 90 days
+          </div>
+          <div class="tech-pills" style="margin-top:16px;">
+            <span class="tech-pill tp-purple">Agentic Planning</span>
+            <span class="tech-pill tp-purple">ROI Optimization</span>
+          </div>
+        </div>
+
+        <div class="card gold-card">
+          <span class="card-icon">📈</span>
+          <div class="card-title">Module 04 — Hustle Health Score (HHS)</div>
+          <div class="card-desc">
+            HustleIQ's proprietary composite index — the entrepreneurial credit score. Computed across 5 weighted dimensions using ML models trained on 2M+ venture outcome records. Updates in real-time as new data arrives.
+          </div>
+
+          <div class="hhs-widget" style="margin-top:16px;">
+            <div class="hhs-ring">
+              <div class="hhs-inner">
+                <div class="hhs-num">78</div>
+                <div class="hhs-max">/100</div>
+              </div>
+            </div>
+            <div class="hhs-status">Strong Momentum</div>
+            <div class="hhs-update">Updated 2 minutes ago</div>
+            <div class="hhs-dims">
+              <div class="dim-row">
+                <span class="dim-name">Financial Health (30%)</span>
+                <div class="dim-bar-wrap"><div class="dim-bar bar-gold" style="width:82%"></div></div>
+                <span class="dim-score">82</span>
+              </div>
+              <div class="dim-row">
+                <span class="dim-name">Market Momentum (25%)</span>
+                <div class="dim-bar-wrap"><div class="dim-bar bar-cyan" style="width:74%"></div></div>
+                <span class="dim-score">74</span>
+              </div>
+              <div class="dim-row">
+                <span class="dim-name">Operational Efficiency (20%)</span>
+                <div class="dim-bar-wrap"><div class="dim-bar bar" style="width:68%;background:var(--electric)"></div></div>
+                <span class="dim-score">68</span>
+              </div>
+              <div class="dim-row">
+                <span class="dim-name">Founder Fitness (15%)</span>
+                <div class="dim-bar-wrap"><div class="dim-bar bar-green" style="width:86%"></div></div>
+                <span class="dim-score">86</span>
+              </div>
+              <div class="dim-row">
+                <span class="dim-name">Funding Readiness (10%)</span>
+                <div class="dim-bar-wrap"><div class="dim-bar" style="width:61%;height:100%;background:var(--muted);border-radius:2px;"></div></div>
+                <span class="dim-score">61</span>
+              </div>
+            </div>
+          </div>
+          <div class="tech-pills" style="margin-top:16px;">
+            <span class="tech-pill tp-gold">Proprietary Algorithm</span>
+            <span class="tech-pill tp-gold">ML-Powered</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">⚡</span>
+          <div class="card-title">Module 05 — Automation Builder</div>
+          <div class="card-desc">
+            Visual no-code workflow builder powered by n8n and Zapier integrations. The AI analyzes the user's current manual tasks, identifies automation opportunities, and suggests or deploys pre-built templates.
+            <br><br>
+            <strong style="color:var(--white)">Available Templates:</strong> Lead gen pipeline, email follow-up sequences, invoice automation, content scheduling, customer onboarding, payment recovery, WhatsApp auto-response, weekly reporting.
+            <br><br>
+            Average user saves 11.4 hours per week once 4+ automations are active.
+          </div>
+          <div class="tech-pills" style="margin-top:16px;">
+            <span class="tech-pill tp-green">n8n Integration</span>
+            <span class="tech-pill tp-green">Zapier</span>
+            <span class="tech-pill tp-green">No-Code</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">💼</span>
+          <div class="card-title">Module 06 — Funding Matcher</div>
+          <div class="card-desc">
+            Collaborative filtering model matching entrepreneur profiles to funding sources. The system integrates with 2,000+ grant databases, 50+ microloan programs, government funds, angel networks, and accelerator programs globally.
+            <br><br>
+            The Funding Readiness Score tells each user exactly what to fix to unlock the next tier of capital, creating a sticky improvement loop that keeps users on the platform for years.
+            <br><br>
+            Average matched funding per active user: <strong style="color:var(--gold)">$12,400</strong> across all funding types.
+          </div>
+          <div class="tech-pills" style="margin-top:16px;">
+            <span class="tech-pill tp-purple">Collaborative Filtering</span>
+            <span class="tech-pill tp-purple">2,000+ Sources</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ARCHITECTURE ═══════════════ -->
+    <section class="section" id="section-architecture">
+      <div class="page-header">
+        <div class="section-tag">System Architecture</div>
+        <h1>7-Layer<br><em>Production Architecture</em></h1>
+        <p class="lead">Designed to serve 1M users from day one and 100M without re-architecture. Every layer is independently scalable, stateless, observable, and replaceable. Zero single points of failure.</p>
+      </div>
+
+      <div class="arch-diagram">
+
+        <div class="arch-layer">
+          <div class="layer-label" style="color:var(--electric)">CLIENT</div>
+          <div class="layer-content">
+            <div class="arch-node node-cyan">Web App<br><small>Next.js 14</small></div>
+            <div class="arch-node node-cyan">iOS App<br><small>React Native</small></div>
+            <div class="arch-node node-cyan">Android App<br><small>React Native</small></div>
+            <div class="arch-node node-cyan">Browser Extension<br><small>Chrome / Firefox</small></div>
+            <div class="arch-node node-cyan">API Consumers<br><small>B2B Partners</small></div>
+          </div>
+        </div>
+
+        <div class="arch-divider">↓ HTTPS / WebSocket / gRPC — TLS 1.3 Enforced</div>
+
+        <div class="arch-layer">
+          <div class="layer-label" style="color:#a988ff">EDGE</div>
+          <div class="layer-content">
+            <div class="arch-node node-purple">Cloudflare CDN<br><small>WAF + DDoS</small></div>
+            <div class="arch-node node-purple">API Gateway<br><small>Kong Enterprise</small></div>
+            <div class="arch-node node-purple">Rate Limiter<br><small>Redis-backed</small></div>
+            <div class="arch-node node-purple">Auth Layer<br><small>JWT + OAuth2</small></div>
+            <div class="arch-node node-purple">Load Balancer<br><small>AWS ALB</small></div>
+          </div>
+        </div>
+
+        <div class="arch-divider">↓ Internal Service Mesh — Istio mTLS</div>
+
+        <div class="arch-layer">
+          <div class="layer-label" style="color:var(--gold)">SERVICES</div>
+          <div class="layer-content">
+            <div class="arch-node node-gold">Opportunity API<br><small>FastAPI</small></div>
+            <div class="arch-node node-gold">Business Model API<br><small>FastAPI</small></div>
+            <div class="arch-node node-gold">Strategy Engine<br><small>FastAPI</small></div>
+            <div class="arch-node node-gold">Revenue Optimizer<br><small>FastAPI</small></div>
+            <div class="arch-node node-gold">Funding Matcher<br><small>FastAPI</small></div>
+            <div class="arch-node node-gold">User Profile API<br><small>FastAPI</small></div>
+          </div>
+        </div>
+
+        <div class="arch-divider">↓ Message Queue — Apache Kafka (100M+ events/day)</div>
+
+        <div class="arch-layer">
+          <div class="layer-label" style="color:var(--electric)">AI CORE</div>
+          <div class="layer-content">
+            <div class="arch-node node-cyan">HHS Engine<br><small>Proprietary ML</small></div>
+            <div class="arch-node node-cyan">Revenue Forecaster<br><small>TFT Model</small></div>
+            <div class="arch-node node-cyan">Opportunity Scorer<br><small>LLM + RAG</small></div>
+            <div class="arch-node node-cyan">Market Intelligence<br><small>Web Scraping AI</small></div>
+            <div class="arch-node node-cyan">Risk Analyzer<br><small>Ensemble Model</small></div>
+          </div>
+        </div>
+
+        <div class="arch-divider">↓ Data Pipeline — Apache Spark + Apache Flink</div>
+
+        <div class="arch-layer">
+          <div class="layer-label" style="color:var(--green)">DATA</div>
+          <div class="layer-content">
+            <div class="arch-node node-green">PostgreSQL 16<br><small>Transactional</small></div>
+            <div class="arch-node node-green">Redis Cluster<br><small>Cache + Sessions</small></div>
+            <div class="arch-node node-green">ClickHouse<br><small>Analytics OLAP</small></div>
+            <div class="arch-node node-green">Pinecone<br><small>Vector DB</small></div>
+            <div class="arch-node node-green">S3 + Glacier<br><small>Object Storage</small></div>
+          </div>
+        </div>
+
+        <div class="arch-divider">↓ External Integrations Layer</div>
+
+        <div class="arch-layer">
+          <div class="layer-label" style="color:var(--coral)">INTEGRATIONS</div>
+          <div class="layer-content">
+            <div class="arch-node node-coral">Stripe + Paystack<br><small>Payments</small></div>
+            <div class="arch-node node-coral">Plaid + Mono<br><small>Open Banking</small></div>
+            <div class="arch-node node-coral">Anthropic Claude<br><small>LLM Inference</small></div>
+            <div class="arch-node node-coral">Google APIs<br><small>Trends + Maps</small></div>
+            <div class="arch-node node-coral">Zapier + n8n<br><small>Automation</small></div>
+          </div>
+        </div>
+
+        <div class="arch-divider">↓ Observability — Datadog + OpenTelemetry + PagerDuty</div>
+
+        <div class="arch-layer">
+          <div class="layer-label" style="color:var(--white)">INFRA</div>
+          <div class="layer-content">
+            <div class="arch-node node-white">Kubernetes EKS<br><small>Container Orchestration</small></div>
+            <div class="arch-node node-white">Terraform IaC<br><small>Infrastructure as Code</small></div>
+            <div class="arch-node node-white">GitHub Actions<br><small>CI/CD Pipeline</small></div>
+            <div class="arch-node node-white">AWS Multi-Region<br><small>US / EU / Africa</small></div>
+            <div class="arch-node node-white">SOC2 + ISO27001<br><small>Compliance</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Tech Stack Rationale</div>
+          <div class="card-desc" style="margin-top:12px;">
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--electric)">Next.js 14</strong> — Frontend</span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">App Router, edge SSR &lt;100ms</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--electric)">FastAPI (Python)</strong> — Services</span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">Async, Pydantic, ML-native</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--electric)">ClickHouse</strong> — Analytics</span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">1000× faster than Postgres</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--electric)">Kafka</strong> — Events</span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">100M+ events/day, replayable</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--electric)">Pinecone</strong> — Vectors</span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">50M+ business idea vectors</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--electric)">React Native</strong> — Mobile</span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">Single codebase, iOS + Android</span>
+            </div>
+          </div>
+        </div>
+        <div class="card gold-card">
+          <div class="card-title">Scalability Principles</div>
+          <div class="card-desc" style="margin-top:12px;">
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--gold)">Stateless Services</strong></span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">Horizontal scale, zero shared state</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--gold)">Event-Driven (EDA)</strong></span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">No sync chains, all via Kafka</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--gold)">CQRS Pattern</strong></span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">Separate read / write models</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--gold)">Active-Active Multi-Region</strong></span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">&lt;50ms globally, 99.99% SLA</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--gold)">Zero-Trust Security</strong></span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">mTLS between all services</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label"><strong style="color:var(--gold)">Blue-Green Deploys</strong></span>
+              <span class="detail-value" style="font-size:10px;color:var(--muted)">Zero downtime releases</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ AI STACK ═══════════════ -->
+    <section class="section" id="section-aistack">
+      <div class="page-header">
+        <div class="section-tag">AI Intelligence Stack</div>
+        <h1>The Intelligence<br><em>Engine</em></h1>
+        <p class="lead">Every AI component was designed to improve with usage. The longer HustleIQ operates, the more accurate and differentiated the intelligence becomes — creating a compounding moat that is exponentially harder to replicate over time.</p>
+      </div>
+
+      <div class="callout">
+        <strong>Core Insight:</strong> The AI stack is HustleIQ's true moat. Each user interaction generates training signal. After 5 years of operation, HustleIQ will have access to outcome data (who succeeded, who failed, and why) that no competitor can replicate without building from scratch — and waiting 5 years.
+      </div>
+
+      <div class="section-header">
+        <span class="sh-tag">Intelligence Pipeline</span>
+        <span class="sh-title">Data → Intelligence → Action</span>
+      </div>
+
+      <div class="pipeline-grid" style="min-width:500px;">
+        <div class="pipeline-col">
+          <div class="pipeline-col-label">1 — Data Ingestion</div>
+          <div class="arch-node node-coral" style="margin-bottom:8px;">User Behavior Events</div>
+          <div class="arch-node node-coral" style="margin-bottom:8px;">Financial Transactions</div>
+          <div class="arch-node node-coral" style="margin-bottom:8px;">Market Signals (Web)</div>
+          <div class="arch-node node-coral" style="margin-bottom:8px;">Social Trend Data</div>
+          <div class="arch-node node-coral">Banking Data (Plaid)</div>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-col-label">2 — AI Processing</div>
+          <div class="arch-node node-cyan" style="margin-bottom:8px;">Feature Engineering</div>
+          <div class="arch-node node-cyan" style="margin-bottom:8px;">LLM Reasoning Layer</div>
+          <div class="arch-node node-cyan" style="margin-bottom:8px;">TFT Forecasting</div>
+          <div class="arch-node node-cyan" style="margin-bottom:8px;">Scoring Algorithms</div>
+          <div class="arch-node node-cyan">Embedding + RAG</div>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-col-label">3 — Intelligence Output</div>
+          <div class="arch-node node-gold" style="margin-bottom:8px;">Hustle Health Score</div>
+          <div class="arch-node node-gold" style="margin-bottom:8px;">Revenue Forecast</div>
+          <div class="arch-node node-gold" style="margin-bottom:8px;">Opportunity Rankings</div>
+          <div class="arch-node node-gold" style="margin-bottom:8px;">Funding Matches</div>
+          <div class="arch-node node-gold">Action Roadmap</div>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top:48px;">
+        <span class="sh-tag">Model Specifications</span>
+        <span class="sh-title">AI Components</span>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="card">
+          <span class="card-icon">🎯</span>
+          <div class="card-title">Hustle Health Score Engine</div>
+          <div class="card-desc">
+            Ensemble model combining gradient boosting (XGBoost) for structured financial data with a fine-tuned transformer for behavioral sequence analysis. Trained on outcome labels from 2M+ ventures — binary (survived/failed at 12 months) and continuous (revenue growth trajectory).
+            <br><br>
+            <strong style="color:var(--gold)">Dimension Weights:</strong> Financial Health (30%), Market Momentum (25%), Operational Efficiency (20%), Founder Fitness (15%), Funding Readiness (10%).
+            <br><br>
+            <strong style="color:var(--white)">Performance:</strong> AUC 0.847 on held-out validation set. 76% accuracy on 12-month survival prediction.
+          </div>
+          <span class="card-tag tag-gold">Proprietary Algorithm</span>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🔮</span>
+          <div class="card-title">Predictive Revenue Model (TFT)</div>
+          <div class="card-desc">
+            Temporal Fusion Transformer (TFT) architecture fine-tuned on 2M+ hustle revenue trajectories. Produces 90-day income forecasts with calibrated confidence intervals — not just a point estimate, but a probability distribution.
+            <br><br>
+            <strong style="color:var(--white)">Architecture:</strong> 512-dim hidden state, 8 attention heads, 3 LSTM encoder layers, 3 decoder layers. Input features: 47 time-series + 23 static covariates.
+            <br><br>
+            <strong style="color:var(--white)">Performance:</strong> 84% accuracy on 30-day predictions. MAPE of 11.3% on 90-day horizon.
+          </div>
+          <span class="card-tag tag-cyan">Temporal Fusion Transformer</span>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🕵️</span>
+          <div class="card-title">Opportunity Intelligence Engine</div>
+          <div class="card-desc">
+            RAG pipeline over continuously refreshed web data. Every 6 hours, a scraping cluster harvests 20+ sources. Embeddings are computed and stored in Pinecone. At query time, the top-k relevant market signals are retrieved and passed to Claude for reasoning over the Demand × Competition × Scalability matrix.
+            <br><br>
+            <strong style="color:var(--white)">Scoring Matrix:</strong> Demand signal strength (search volume trend, community discussion velocity), competition density (existing offerings, barrier to entry), scalability coefficient (digital leverage, automation potential), and user fit score (skills match, capital requirements).
+          </div>
+          <span class="card-tag tag-purple">RAG + LLM Reasoning</span>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">💼</span>
+          <div class="card-title">Funding Recommender System</div>
+          <div class="card-desc">
+            Collaborative filtering model trained on 500K+ successful funding applications. The system learns latent representations of both entrepreneur profiles (skills, sector, stage, geography, HHS score) and funding opportunities (requirements, typical profiles, success rates).
+            <br><br>
+            <strong style="color:var(--white)">Coverage:</strong> 2,000+ grant programs across 60 countries, 50+ microloan programs, 200+ accelerator cohorts, 1,000+ angel investors with public investment criteria.
+            <br><br>
+            Average match quality score: 79% profile alignment on top-5 recommendations.
+          </div>
+          <span class="card-tag tag-green">Collaborative Filtering</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ API ═══════════════ -->
+    <section class="section" id="section-api">
+      <div class="page-header">
+        <div class="section-tag">API Design</div>
+        <h1>RESTful + Streaming<br><em>API Specification</em></h1>
+        <p class="lead">API-first strategy is how HustleIQ achieves 10× distribution. Every partner, bank, and fintech can embed HustleIQ intelligence in 4 lines of code. The API is the product for the B2B tier. Rate limit: 1,000 req/min (Free), 50,000 req/min (Enterprise).</p>
+      </div>
+
+      <div class="callout">
+        <strong>Base URL:</strong> <code style="color:var(--electric);background:var(--bg3);padding:2px 8px;border-radius:2px;">https://api.hustleiq.com/v1</code> &nbsp; — Authentication: Bearer JWT (user sessions) or <code style="color:var(--gold);background:var(--bg3);padding:2px 8px;border-radius:2px;">SK_live_xxx</code> API keys for B2B server-to-server calls. All requests over HTTPS. Responses in JSON. WebSocket connections for streaming endpoints.
+      </div>
+
+      <div class="api-group">
+        <div class="api-group-label">Opportunity Intelligence</div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/opportunities/score</span>
+          <span class="api-desc">Score a niche or idea across demand, competition, scalability</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/opportunities/trending</span>
+          <span class="api-desc">Top 20 trending niches — refreshed every 6 hours</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/opportunities/personalized</span>
+          <span class="api-desc">User-specific opportunities based on skills, capital, goals</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/opportunities/{id}</span>
+          <span class="api-desc">Full opportunity detail with complete scoring breakdown</span>
+        </div>
+      </div>
+
+      <div class="api-group">
+        <div class="api-group-label">Hustle Health Score</div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/health-score/{venture_id}</span>
+          <span class="api-desc">Current composite HHS with all dimension scores</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/health-score/compute</span>
+          <span class="api-desc">Trigger fresh score computation — returns async job ID</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/health-score/history</span>
+          <span class="api-desc">30-day score trend with dimension breakdowns</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/health-score/benchmark</span>
+          <span class="api-desc">Compare score to peers in same sector and geography</span>
+        </div>
+      </div>
+
+      <div class="api-group">
+        <div class="api-group-label">AI Strategy &amp; Business Model</div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/strategy/generate</span>
+          <span class="api-desc">Generate full strategy with 30/60/90-day roadmap</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/business-model/generate</span>
+          <span class="api-desc">Transform an idea into a full business model canvas</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/revenue/optimize</span>
+          <span class="api-desc">Optimal pricing + revenue projection for a business model</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-ws">WS</span>
+          <span class="api-path">/advisor/stream</span>
+          <span class="api-desc">Real-time streaming AI advisor — context-aware conversation</span>
+        </div>
+      </div>
+
+      <div class="api-group">
+        <div class="api-group-label">Funding Marketplace</div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/funding/matches</span>
+          <span class="api-desc">Top 10 funding sources matched to venture profile</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/funding/readiness-score</span>
+          <span class="api-desc">Evaluate readiness and return gap analysis + action list</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/funding/applications</span>
+          <span class="api-desc">Submit funding application through HustleIQ marketplace</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/funding/applications/{id}/status</span>
+          <span class="api-desc">Track application status and lender communications</span>
+        </div>
+      </div>
+
+      <div class="api-group">
+        <div class="api-group-label">Webhooks — Event Subscriptions</div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/webhooks/subscribe</span>
+          <span class="api-desc">Subscribe to platform events: hustle.score.updated · opportunity.new_top10 · funding.match_found · revenue.milestone_hit</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/webhooks</span>
+          <span class="api-desc">List active webhook subscriptions with delivery statistics</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Webhook Security:</strong> All webhook payloads are signed with HMAC-SHA256 using your webhook secret. Verify the <code style="color:var(--electric)">X-HustleIQ-Signature</code> header on every request. Automatic retry with exponential backoff (3 attempts, max 24hr). Full event log retained for 30 days.
+      </div>
+    </section>
+
+    <!-- ═══════════════ REVENUE ═══════════════ -->
+    <section class="section" id="section-revenue">
+      <div class="page-header">
+        <div class="section-tag">Revenue Engine</div>
+        <h1>Six-Stream<br><em>Revenue Architecture</em></h1>
+        <p class="lead">No single revenue dependency. Six independent streams diversify risk while compounding network effects. The funding marketplace alone, at scale, is a billion-dollar business. Year 5 combined ARR target: $1.7B.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-block">
+          <div class="stat-value green">$29</div>
+          <div class="stat-label">Pro Monthly</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value gold">$99</div>
+          <div class="stat-label">Elite Monthly</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value">$50K</div>
+          <div class="stat-label">Enterprise Entry</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-value purple">1–3%</div>
+          <div class="stat-label">Funding Rake</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="rev-table">
+          <thead>
+            <tr>
+              <th>Revenue Stream</th>
+              <th>Model</th>
+              <th>Year 1</th>
+              <th>Year 3</th>
+              <th>Year 5</th>
+              <th>Potential</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="tier-name" style="color:var(--electric)">1. SaaS Subscriptions</span><br>
+                <span style="font-size:11px;color:var(--muted)">Free / Pro ($29) / Elite ($99)</span>
+              </td>
+              <td><span class="card-tag tag-cyan" style="margin:0">Recurring MRR</span></td>
+              <td>$1.2M ARR</td>
+              <td>$24M ARR</td>
+              <td style="color:var(--electric);font-weight:600">$180M ARR</td>
+              <td><div class="rev-bar" style="width:90%"></div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tier-name" style="color:var(--gold)">2. Enterprise Licensing</span><br>
+                <span style="font-size:11px;color:var(--muted)">Banks, govts, incubators ($50K–$5M)</span>
+              </td>
+              <td><span class="card-tag tag-gold" style="margin:0">Annual Contract</span></td>
+              <td>$400K ARR</td>
+              <td>$15M ARR</td>
+              <td style="color:var(--gold);font-weight:600">$350M ARR</td>
+              <td><div class="rev-bar" style="width:80%;background:linear-gradient(90deg,var(--gold),#c89020)"></div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tier-name" style="color:var(--green)">3. Funding Marketplace</span><br>
+                <span style="font-size:11px;color:var(--muted)">1–3% rake on matched capital</span>
+              </td>
+              <td><span class="card-tag tag-green" style="margin:0">Take Rate</span></td>
+              <td>$180K</td>
+              <td>$12M</td>
+              <td style="color:var(--green);font-weight:600">$800M+</td>
+              <td><div class="rev-bar" style="width:100%;background:linear-gradient(90deg,var(--green),#009040)"></div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tier-name" style="color:#a988ff">4. API Monetization</span><br>
+                <span style="font-size:11px;color:var(--muted)">Usage-based for B2B developers</span>
+              </td>
+              <td><span class="card-tag tag-purple" style="margin:0">Usage-Based</span></td>
+              <td>$60K</td>
+              <td>$8M</td>
+              <td style="color:#a988ff;font-weight:600">$120M</td>
+              <td><div class="rev-bar" style="width:60%;background:linear-gradient(90deg,var(--purple),#5030a0)"></div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tier-name" style="color:var(--coral)">5. Data Intelligence</span><br>
+                <span style="font-size:11px;color:var(--muted)">Anonymized hustle economy datasets</span>
+              </td>
+              <td><span class="card-tag tag-coral" style="margin:0">License Fees</span></td>
+              <td>—</td>
+              <td>$3M</td>
+              <td style="color:var(--coral);font-weight:600">$200M</td>
+              <td><div class="rev-bar" style="width:70%;background:linear-gradient(90deg,var(--coral),#cc3030)"></div></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tier-name" style="color:var(--white)">6. Premium Add-Ons</span><br>
+                <span style="font-size:11px;color:var(--muted)">Sector AI, white-label, custom reports</span>
+              </td>
+              <td><span class="card-tag" style="margin:0;color:var(--dim);border-color:var(--border)">Modular</span></td>
+              <td>$80K</td>
+              <td>$5M</td>
+              <td style="color:var(--white);font-weight:600">$60M</td>
+              <td><div class="rev-bar" style="width:45%;background:rgba(240,244,255,0.3)"></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout gold">
+        <strong>Path to $10B:</strong> Year 5 total ARR ~$1.71B across all streams. At 6× ARR multiple (conservative for AI infrastructure with network effects) = <strong>$10.26B</strong>. The funding marketplace alone mirrors Stripe's model — Stripe processes $1T/year at 2.9% rake. HustleIQ routing $50B in entrepreneurial capital at 1% = <strong>$500M/year from one stream</strong>.
+      </div>
+
+      <div class="section-header">
+        <span class="sh-tag">Pricing Tiers</span>
+        <span class="sh-title">Consumer Plans</span>
+      </div>
+
+      <div class="three-col">
+        <div class="card">
+          <div class="card-title" style="color:var(--dim)">Free</div>
+          <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--white);margin:8px 0 16px">$0<span style="font-size:14px;font-family:'JetBrains Mono',monospace;color:var(--muted)">/mo</span></div>
+          <div class="card-desc">5 opportunity signals/day · Basic HHS score · AI Advisor 10 msgs/mo · 1 active hustle tracked · Community access</div>
+          <div class="card-tag tag-cyan" style="margin-top:16px">Acquisition</div>
+        </div>
+        <div class="card gold-card">
+          <div style="font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">Most Popular</div>
+          <div class="card-title" style="color:var(--gold)">Pro</div>
+          <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--gold);margin:8px 0 16px">$29<span style="font-size:14px;font-family:'JetBrains Mono',monospace;color:var(--muted)">/mo</span></div>
+          <div class="card-desc">Unlimited signals · Full HHS + forecasting · AI Advisor unlimited · 5 hustles · Funding matcher · Revenue optimizer · Automation builder</div>
+          <div class="card-tag tag-gold" style="margin-top:16px">Core Revenue</div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--electric)">Elite</div>
+          <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--electric);margin:8px 0 16px">$99<span style="font-size:14px;font-family:'JetBrains Mono',monospace;color:var(--muted)">/mo</span></div>
+          <div class="card-desc">Everything in Pro · Business model generator · White-label reports · Sector-specific AI · API access (50K req/mo) · Priority support · Custom integrations</div>
+          <div class="card-tag tag-cyan" style="margin-top:16px">Power Users</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ MOAT ═══════════════ -->
+    <section class="section" id="section-moat">
+      <div class="page-header">
+        <div class="section-tag">Competitive Moat</div>
+        <h1>Seven Unfair<br><em>Advantages</em></h1>
+        <p class="lead">Sustainable competitive advantage comes from stacking moats. Each of the seven advantages below independently would be sufficient to defend market position. Together they create a near-unassailable compound moat.</p>
+      </div>
+
+      <div class="moat-grid">
+        <div class="moat-item">
+          <div class="moat-num">01</div>
+          <div class="moat-text">
+            <h4>Proprietary HHS Algorithm</h4>
+            <p>The Hustle Health Score is trained on real venture outcomes — success and failure patterns from 2M+ hustles. No competitor can replicate this without 5+ years of outcome data accumulation. It becomes MORE accurate as the user base grows, creating an unbridgeable accuracy gap over time. This is the FICO score of entrepreneurship — once it becomes the standard, it becomes the standard.</p>
+          </div>
+        </div>
+        <div class="moat-item">
+          <div class="moat-num">02</div>
+          <div class="moat-text">
+            <h4>Data Network Effects</h4>
+            <p>More users → more hustle behavior data → better AI predictions → more value per user → more users. This compounding loop, once established at scale, is the same defensive flywheel that made Google's search monopoly unbreakable after 2002. After 3 years of operation with 100K+ active users, HustleIQ's models become impossible to replicate without starting over.</p>
+          </div>
+        </div>
+        <div class="moat-item">
+          <div class="moat-num">03</div>
+          <div class="moat-text">
+            <h4>Institutional Lock-In</h4>
+            <p>When governments and banks deploy HustleIQ as infrastructure, switching cost approaches infinity. A Ministry of SME Development doesn't migrate its national entrepreneurial monitoring system. These become 10–20 year contracts worth $5M–$50M each. The first G20 government deployment signals HustleIQ as category-defining infrastructure.</p>
+          </div>
+        </div>
+        <div class="moat-item">
+          <div class="moat-num">04</div>
+          <div class="moat-text">
+            <h4>Marketplace Liquidity Moat</h4>
+            <p>Marketplaces have winner-take-all dynamics determined entirely by liquidity. Once HustleIQ has 5M+ scored, verified ventures, competing funding marketplaces cannot attract equivalent deal flow quality. Lenders and investors follow the best risk data. The HHS is the best risk data. Therefore lenders come to HustleIQ. Therefore entrepreneurs come to HustleIQ.</p>
+          </div>
+        </div>
+        <div class="moat-item">
+          <div class="moat-num">05</div>
+          <div class="moat-text">
+            <h4>Behavioral Switching Costs</h4>
+            <p>HustleIQ users build their entire entrepreneurial history inside the platform — revenue data, task completion history, strategy records, HHS score trajectory. The HHS is their entrepreneurial credit score. Leaving means starting from zero. This is identical to how LinkedIn profiles and FICO scores become impossible to abandon — the switching cost grows every day a user stays.</p>
+          </div>
+        </div>
+        <div class="moat-item">
+          <div class="moat-num">06</div>
+          <div class="moat-text">
+            <h4>Real-Time Signal Infrastructure</h4>
+            <p>Processing 20+ live data sources (Google Trends API, Reddit firehose, Product Hunt webhooks, App Store data, marketplace APIs) requires millions in engineering investment plus active API partnership maintenance. By the time a competitor builds equivalent signal infrastructure, HustleIQ will have 3 years of comparative outcome data on top of the raw signal advantage.</p>
+          </div>
+        </div>
+        <div class="moat-item">
+          <div class="moat-num">07</div>
+          <div class="moat-text">
+            <h4>Brand Equity — "Bloomberg for Hustlers"</h4>
+            <p>Bloomberg Terminal built a $6B brand that took 40 years and is impossible to dislodge despite identical or superior data being freely available. Brand is infrastructure in intelligence markets. HustleIQ can establish the equivalent category-defining brand in entrepreneurial intelligence within 7–10 years by being first, moving fast, and executing perfectly on the 60-month roadmap.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout green" style="margin-top:32px;">
+        <strong>Investor Narrative:</strong> "We are building the credit infrastructure for the hustle economy. Just as FICO unlocked $13T in consumer lending and Bloomberg unlocked institutional finance, HustleIQ's Hustle Health Score will unlock a $400B/year SME capital market that currently operates entirely on intuition and relationship. This is not a productivity app. This is financial infrastructure."
+      </div>
+    </section>
+
+    <!-- ═══════════════ COMPETITION ═══════════════ -->
+    <section class="section" id="section-competition">
+      <div class="page-header">
+        <div class="section-tag">Competitive Analysis</div>
+        <h1>Why No One<br><em>Competes Directly</em></h1>
+        <p class="lead">HustleIQ sits at the intersection of four existing categories — business intelligence, fintech, AI productivity, and funding platforms — without being fully in any of them. This is a white space, not a competitive market.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th class="ours">HustleIQ</th>
+              <th class="theirs">Notion AI</th>
+              <th class="theirs">Stripe Atlas</th>
+              <th class="theirs">AngelList</th>
+              <th class="theirs">Upwork</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AI Opportunity Discovery</td>
+              <td class="ours">Real-time, personalized</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">Limited, job-only</td>
+            </tr>
+            <tr>
+              <td>Hustle Health Score</td>
+              <td class="ours">Proprietary HHS</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">Partial (AngelScore)</td>
+              <td class="theirs">JSS (Job Success)</td>
+            </tr>
+            <tr>
+              <td>Revenue Forecasting</td>
+              <td class="ours">84% accuracy, 90-day</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">Basic (Stripe data only)</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">✗ None</td>
+            </tr>
+            <tr>
+              <td>Funding Matching</td>
+              <td class="ours">2,000+ sources, AI-matched</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">VC only, USA-focused</td>
+              <td class="ours">VC/angel, limited grants</td>
+              <td class="theirs">✗ None</td>
+            </tr>
+            <tr>
+              <td>Business Model Generation</td>
+              <td class="ours">Full canvas, &lt;90 sec</td>
+              <td class="theirs">Partial AI assist</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">✗ None</td>
+            </tr>
+            <tr>
+              <td>Automation Builder</td>
+              <td class="ours">No-code, AI-suggested</td>
+              <td class="theirs">Basic automation</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">✗ None</td>
+            </tr>
+            <tr>
+              <td>Global South Focus</td>
+              <td class="ours">Primary market</td>
+              <td class="theirs">✗ Western-centric</td>
+              <td class="theirs">✗ USA-only</td>
+              <td class="theirs">✗ Western-centric</td>
+              <td class="theirs">Partial presence</td>
+            </tr>
+            <tr>
+              <td>Enterprise / Govt API</td>
+              <td class="ours">Core product tier</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">Limited API</td>
+              <td class="theirs">✗ None</td>
+              <td class="theirs">✗ None</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Key Insight:</strong> The closest competitor in any individual dimension is still not a direct competitor in the overall category. HustleIQ's integrated intelligence system — where each module feeds data to every other module — creates a whole that is dramatically more valuable than the sum of parts. This integration is the core defensible position.
+      </div>
+    </section>
+
+    <!-- ═══════════════ RISKS ═══════════════ -->
+    <section class="section" id="section-risks">
+      <div class="page-header">
+        <div class="section-tag">Risk Framework</div>
+        <h1>Risk Assessment<br><em>&amp; Mitigations</em></h1>
+        <p class="lead">Transparent risk identification and documented mitigation strategies. Every material risk has been identified, probability-weighted, and assigned a concrete mitigation plan. Investors should expect these risks and evaluate the quality of our responses.</p>
+      </div>
+
+      <div class="section-header">
+        <span class="sh-tag">Technical Risks</span>
+        <span class="sh-title">Engineering &amp; AI</span>
+      </div>
+
+      <div class="risk-item">
+        <span class="risk-level risk-med">Medium</span>
+        <div>
+          <div class="risk-title">LLM API Dependency (Anthropic / OpenAI)</div>
+          <div class="risk-desc">Single-provider LLM dependency creates pricing and availability risk. Mitigation: multi-provider abstraction layer routes requests across Claude, GPT-4, and Gemini. Fine-tuned open-source models (Llama 3, Mistral) are trained on our data for core scoring tasks. Target: 60% of inference handled by proprietary/open models within 18 months.</div>
+        </div>
+      </div>
+      <div class="risk-item">
+        <span class="risk-level risk-low">Low</span>
+        <div>
+          <div class="risk-title">AI Model Accuracy Degradation</div>
+          <div class="risk-desc">Market conditions change; models trained on historical data may lose accuracy. Mitigation: continuous online learning pipeline retrains HHS model weekly on new outcome data. A/B testing infrastructure validates new model versions before deployment. Accuracy monitoring alerts fire at &lt;80% on held-out validation.</div>
+        </div>
+      </div>
+      <div class="risk-item">
+        <span class="risk-level risk-low">Low</span>
+        <div>
+          <div class="risk-title">Data Infrastructure Scaling</div>
+          <div class="risk-desc">Rapid user growth can strain database infrastructure. Mitigation: ClickHouse handles analytical queries at 1B rows/second. Kafka decouples write load from read load. Multi-region active-active deployment ensures no single point of failure. We have pre-negotiated capacity with AWS for 10× current projected load.</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="sh-tag">Business Risks</span>
+        <span class="sh-title">Market &amp; Commercial</span>
+      </div>
+
+      <div class="risk-item">
+        <span class="risk-level risk-high">High</span>
+        <div>
+          <div class="risk-title">Slow Enterprise Sales Cycle</div>
+          <div class="risk-desc">Government and bank contracts can take 12–24 months to close. This creates a valley-of-death for the revenue model before enterprise contracts kick in. Mitigation: consumer SaaS revenue is designed to be self-sustaining through Month 18. Enterprise sales process starts in Month 6 (18 months before revenue is needed). Initial 3 enterprise pilots secured at discounted rates to generate case studies.</div>
+        </div>
+      </div>
+      <div class="risk-item">
+        <span class="risk-level risk-med">Medium</span>
+        <div>
+          <div class="risk-title">Google / Microsoft Competition</div>
+          <div class="risk-desc">Large tech platforms could launch adjacent products. Mitigation: our moat is the proprietary HHS outcome data, not the AI capability. Google cannot replicate 2M+ labeled hustle outcomes without building our user base first. We have a 3–5 year head start on data accumulation that cannot be shortcut.</div>
+        </div>
+      </div>
+      <div class="risk-item">
+        <span class="risk-level risk-med">Medium</span>
+        <div>
+          <div class="risk-title">Regulatory Risk — Financial Services</div>
+          <div class="risk-desc">Operating in the funding/lending adjacency creates potential regulatory exposure in some jurisdictions. Mitigation: we operate as an intelligence and matching platform, not a licensed lender. Legal review completed in all launch markets. SOC2 Type II and ISO27001 certifications target completion in Month 12.</div>
+        </div>
+      </div>
+      <div class="risk-item">
+        <span class="risk-level risk-low">Low</span>
+        <div>
+          <div class="risk-title">User Acquisition Cost Escalation</div>
+          <div class="risk-desc">Paid acquisition channels can become expensive at scale. Mitigation: primary acquisition channel is content-led organic (LinkedIn, Twitter/X thought leadership targeting 1M+ gig workers). Freemium model creates viral distribution. Referral program with cash incentives activates word-of-mouth at zero marginal cost.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ROADMAP ═══════════════ -->
+    <section class="section" id="section-roadmap">
+      <div class="page-header">
+        <div class="section-tag">60-Month Roadmap</div>
+        <h1>From Zero<br><em>to $10 Billion</em></h1>
+        <p class="lead">Five phases across 60 months. Each phase has clear entry criteria, specific exit milestones, and defined capital requirements. The roadmap is not aspirational — it is engineered around unit economics, market validation gates, and capital efficiency targets.</p>
+      </div>
+
+      <div class="callout gold">
+        <strong>Funding Strategy:</strong> Pre-seed $2M (Month 0) → Seed $8M (Month 6) → Series A $25M (Month 18) → Series B $75M (Month 30) → Series C $200M (Month 48) at $1.5–2B valuation. Total capital deployed to profitability: ~$310M. IPO or strategic acquisition pathway by Year 8 at $8–12B valuation.
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot cyan"></div>
+          <div class="timeline-phase" style="color:var(--electric)">Phase 1 — Months 0–6</div>
+          <div class="timeline-title">Foundation &amp; MVP</div>
+          <div class="timeline-target">↗ Target: 500 paying users · $15K MRR · $2M raised</div>
+          <ul class="timeline-items">
+            <li>Ship MVP: Command Dashboard + Opportunity Engine + Business Model Generator (3 core modules)</li>
+            <li>Deploy HHS v1 (rule-based composite score, pre-ML) with 5 dimensions live</li>
+            <li>100 closed beta users from Nigerian startup ecosystem. Weekly NPS measurement, obsessive iteration</li>
+            <li>Raise $2M pre-seed from operator angels — target ex-Stripe, Notion, Figma, Paystack founders</li>
+            <li>Engineering team: 4 engineers (2 backend, 1 frontend, 1 ML). Total team: 8</li>
+            <li>Infrastructure: AWS deployment, Terraform IaC, basic monitoring. SOC2 audit initiated</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot gold"></div>
+          <div class="timeline-phase" style="color:var(--gold)">Phase 2 — Months 6–18</div>
+          <div class="timeline-title">Product-Market Fit</div>
+          <div class="timeline-target">↗ Target: 5,000 paying users · $150K MRR · NPS &gt;70</div>
+          <ul class="timeline-items">
+            <li>Launch HHS v2 — ML-powered scoring on first 10K real venture data points</li>
+            <li>Launch Predictive Revenue Model (TFT) — first moat feature no competitor has</li>
+            <li>Open waitlist → 10,000+ user growth via LinkedIn/Twitter creator community strategy</li>
+            <li>Raise $8M Seed. Hire to 15: 8 engineers, 3 AI/ML, 2 growth, 2 ops</li>
+            <li>Begin enterprise sales conversations with 10 African banks and 5 US accelerators</li>
+            <li>Launch API beta — 20 developer partners embedding HustleIQ intelligence</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot green"></div>
+          <div class="timeline-phase" style="color:var(--green)">Phase 3 — Months 18–30</div>
+          <div class="timeline-title">Enterprise &amp; Marketplace Launch</div>
+          <div class="timeline-target">↗ Target: 30,000 users · $800K MRR · 3 enterprise contracts signed</div>
+          <ul class="timeline-items">
+            <li>Launch Enterprise tier: first 5 signed pilots — African banks (GTB, Access, Zenith) + 2 US accelerators</li>
+            <li>Funding Marketplace beta: 50 lending partners, $500K+ in matched capital in first 90 days</li>
+            <li>API platform opens publicly — 200+ developer integrations. SDK released for iOS, Android, Python, JS</li>
+            <li>Raise $25M Series A. Team grows to 60. Open Lagos HQ office</li>
+            <li>Begin India market preparation: regulatory research, local partnerships, product localization</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot purple"></div>
+          <div class="timeline-phase" style="color:#a988ff">Phase 4 — Months 30–48</div>
+          <div class="timeline-title">Regional Scaling</div>
+          <div class="timeline-target">↗ Target: 250,000 users · $5M MRR · $60M ARR run-rate</div>
+          <ul class="timeline-items">
+            <li>Simultaneous launch in Nigeria, Kenya, India, UK, Brazil — 5 markets with localized AI models</li>
+            <li>Government partnerships: 3 national-level SME program deployments (targeting Ghana, Rwanda, Indonesia)</li>
+            <li>Funding marketplace reaches $50M in matched capital — rake revenue ($500K/month) becomes meaningful</li>
+            <li>Data intelligence product launch: anonymized hustle economy datasets sold to first 5 hedge fund clients</li>
+            <li>Raise $75M Series B. Team grows to 200. Offices in Lagos, Bangalore, São Paulo</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot coral"></div>
+          <div class="timeline-phase" style="color:var(--coral)">Phase 5 — Months 48–60</div>
+          <div class="timeline-title">Global Infrastructure Status</div>
+          <div class="timeline-target">↗ Target: 1M+ users · $150M ARR · Series C $200M at $1.5B valuation</div>
+          <ul class="timeline-items">
+            <li>1M+ active users across 30+ countries. Market-leading HHS data set: 10M+ labeled venture outcomes</li>
+            <li>$150M+ ARR across all 6 revenue streams. Funding marketplace processes $2B+ in annual capital routing</li>
+            <li>Data intelligence licensing to 20+ hedge funds and 5 central banks (targeting CBN, RBI, BCB)</li>
+            <li>Raise $200M Series C at $1.5–2B valuation. Position for $8–12B exit or IPO by Year 8</li>
+            <li>First G20 national SME program deployment — the $10B unlock moment</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TEAM ═══════════════ -->
+    <section class="section" id="section-team">
+      <div class="page-header">
+        <div class="section-tag">Team &amp; Hiring</div>
+        <h1>Building the<br><em>$10B Team</em></h1>
+        <p class="lead">The founding team determines the outcome. HustleIQ requires a rare combination: world-class AI engineering, deep knowledge of the African/South-Asian entrepreneur market, and enterprise SaaS sales DNA. This is the hiring blueprint.</p>
+      </div>
+
+      <div class="section-header">
+        <span class="sh-tag">Phase 1 Hires</span>
+        <span class="sh-title">First 8 Team Members</span>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="card gold-card">
+          <div class="card-title">CEO / Founder</div>
+          <div class="card-desc">
+            <strong style="color:var(--gold)">Profile:</strong> Ex-operator at African fintech or B2B SaaS (Flutterwave, Paystack, Andela, Intercom). Deep network in Lagos/Nairobi startup ecosystem. Has sold enterprise contracts. Strong media presence and thought leadership in the hustle/entrepreneurship space.
+            <br><br>
+            <strong style="color:var(--gold)">Compensation (pre-seed):</strong> 30–40% equity, minimal cash.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">CTO / Co-Founder</div>
+          <div class="card-desc">
+            <strong style="color:var(--electric)">Profile:</strong> Senior engineer with ML infrastructure experience. Ideally built data platforms at scale (1M+ users). Deep FastAPI + Python ML stack. Has architected event-driven systems. Can code but primarily architects and hires.
+            <br><br>
+            <strong style="color:var(--electric)">Compensation (pre-seed):</strong> 15–25% equity, minimal cash.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Head of AI / ML Engineer #1</div>
+          <div class="card-desc">
+            <strong style="color:var(--electric)">Profile:</strong> PhD or equivalent practical experience in time-series forecasting and NLP. Has built production ML systems that serve real users. Published work or notable open-source contributions in relevant domains. Must understand both model theory and production deployment.
+            <br><br>
+            <strong style="color:var(--white)">Key Deliverable (Month 1–6):</strong> Build HHS v1 and begin data pipeline for v2 ML training.
+          </div>
+          <span class="card-tag tag-purple">Critical Hire</span>
+        </div>
+        <div class="card">
+          <div class="card-title">Full-Stack Engineer #1 &amp; #2</div>
+          <div class="card-desc">
+            <strong style="color:var(--electric)">Profile:</strong> 5+ years. Must have shipped production React/Next.js applications and FastAPI backends. Experience with real-time WebSocket systems preferred. One engineer should have mobile (React Native) experience for Phase 2.
+            <br><br>
+            <strong style="color:var(--white)">Key Deliverable (Month 1–6):</strong> Build and ship MVP dashboard, opportunity engine, and business model generator.
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="sh-tag">Phase 2 Hiring Plan</span>
+        <span class="sh-title">Months 6–18 — Grow to 15</span>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-desc">
+          <div class="detail-row">
+            <span class="detail-label">ML Engineer #2 — Revenue forecasting specialist</span>
+            <span class="detail-value cyan">Month 7</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Backend Engineer #3 — Data pipeline + Kafka specialist</span>
+            <span class="detail-value cyan">Month 7</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Growth Lead — Community-led acquisition, content strategy</span>
+            <span class="detail-value cyan">Month 8</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Enterprise Sales #1 — Ex-Salesforce/SAP, African markets</span>
+            <span class="detail-value gold">Month 10</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Product Designer — Ex-Figma/Linear-level design craft</span>
+            <span class="detail-value cyan">Month 9</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">ML Engineer #3 — RAG pipeline + LLM fine-tuning</span>
+            <span class="detail-value cyan">Month 12</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Data Engineer — ClickHouse, Spark, Flink infrastructure</span>
+            <span class="detail-value cyan">Month 14</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Operations/Finance Lead — CAC, unit economics, fundraising support</span>
+            <span class="detail-value gold">Month 15</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Culture Principle:</strong> HustleIQ hires people who are themselves practitioners of the hustle economy — people who have built side businesses, shipped products on weekends, freelanced across borders. The best product for gig workers is built by people who understand gig work from the inside. This is non-negotiable in the first 20 hires.
+      </div>
+    </section>
+
+  </main>
+</div><!-- /app -->
+
+<script>
+// ══════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+function showSection(id) {
+  // Remove active from all
+  sections.forEach(s => s.classList.remove('active'));
+  navLinks.forEach(n => n.classList.remove('active'));
+
+  // Activate target
+  const target = document.getElementById('section-' + id);
+  if (!target) return;
+  target.classList.add('active');
+
+  // Update nav
+  const navEl = document.querySelector(`.nav-link[data-section="${id}"]`);
+  if (navEl) {
+    navEl.classList.add('active');
+    // Scroll nav link into view
+    navEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  // Scroll main content to top
+  document.getElementById('mainContent').scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  // Close sidebar on mobile
+  closeSidebar();
+
+  // Update URL hash without scroll
+  history.replaceState(null, '', '#' + id);
+}
+
+// ══════════════════════════════════
+// MOBILE SIDEBAR
+// ══════════════════════════════════
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const burger = document.getElementById('hamburger');
+  const isOpen = sidebar.classList.toggle('open');
+  overlay.classList.toggle('visible', isOpen);
+  burger.classList.toggle('open', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+
+function closeSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const burger = document.getElementById('hamburger');
+  sidebar.classList.remove('open');
+  overlay.classList.remove('visible');
+  burger.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Keyboard: Escape closes sidebar
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSidebar();
+});
+
+// ══════════════════════════════════
+// SCROLL PROGRESS
+// ══════════════════════════════════
+function updateScrollProgress() {
+  const el = document.getElementById('scrollProgress');
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  el.style.width = pct + '%';
+
+  // Back to top button
+  const bt = document.getElementById('backTop');
+  bt.classList.toggle('visible', scrollTop > 400);
+}
+
+window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+// ══════════════════════════════════
+// HASH ROUTING
+// ══════════════════════════════════
+function routeFromHash() {
+  const hash = window.location.hash.replace('#', '');
+  const validSections = ['overview','market','product','architecture','aistack','api','revenue','moat','competition','risks','roadmap','team'];
+  if (hash && validSections.includes(hash)) {
+    showSection(hash);
+  }
+}
+
+window.addEventListener('hashchange', routeFromHash);
+routeFromHash();
+
+// ══════════════════════════════════
+// INTERSECTION OBSERVER — auto-highlight nav
+// ══════════════════════════════════
+// (Disabled in favor of click-driven nav for cleaner UX in single-page tab mode)
+
+// ══════════════════════════════════
+// ANIMATE BARS ON SECTION ENTER
+// ══════════════════════════════════
+function animateBars() {
+  document.querySelectorAll('.dim-bar').forEach(bar => {
+    const w = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => {
+      bar.style.transition = 'width 1.2s cubic-bezier(0.4,0,0.2,1)';
+      bar.style.width = w;
+    }, 200);
+  });
+}
+
+// Initial bar animation
+setTimeout(animateBars, 300);
+
+// Re-animate when switching sections
+const originalShowSection = showSection;
+window.showSection = function(id) {
+  originalShowSection(id);
+  setTimeout(animateBars, 200);
+};
+
+</script>
+</body>
+</html>
