@@ -9,6 +9,8 @@
 
 > A comprehensive, interactive architecture blueprint documenting the technical and business design of HustleIQ — the world's first Entrepreneurial Operating System targeting 1.1 billion gig workers globally.
 
+**Live prototype:** [hustle-iq-prototype.vercel.app](https://hustle-iq-prototype.vercel.app/) — the built HustleIQ Terminal (7 panels) this architecture is specified against.
+
 ---
 
 ## 📖 What This Is
@@ -18,6 +20,7 @@ This repository contains the full architecture documentation for HustleIQ, prese
 - **Business Overview** — market opportunity, thesis, and investment case
 - **Market Analysis** — TAM/SAM/SOM breakdown, geographic markets, sizing model
 - **Core Modules** — all 6 product modules with specifications
+- **The Terminal** — the Bloomberg-style product surface: 7 panels (global hustle indices, venture monitor, HHS, watchlist, live intelligence tape, AI action queue, function launchpad), engine-room specs, and the 14-function command registry
 - **System Architecture** — 7-layer production architecture diagram
 - **AI Intelligence Stack** — model specifications, pipeline design, performance benchmarks
 - **API Design** — full RESTful + WebSocket API specification with 20+ endpoints
@@ -260,6 +263,7 @@ The visual system uses CSS custom properties for consistent theming:
 | `overview` | What is HustleIQ | Overview |
 | `market` | Market Opportunity | Market Opportunity |
 | `product` | Core Modules | Core Modules |
+| `terminal` | The Terminal | The Terminal |
 | `architecture` | System Architecture | System Architecture |
 | `aistack` | AI Intelligence Stack | AI Intelligence Stack |
 | `api` | API Design | API Design |
