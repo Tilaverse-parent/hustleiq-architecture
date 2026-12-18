@@ -1089,6 +1089,35 @@ body::before {
   box-shadow: var(--glow);
 }
 
+/* ═══════════════════════ HERO LOGO ═══════════════════════ */
+.hero-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 40px;
+  align-items: start;
+}
+
+.hero-headline { grid-column: 1; grid-row: 1; min-width: 0; }
+
+.hero-logo {
+  grid-column: 2;
+  grid-row: 1;
+  width: clamp(150px, 19vw, 245px);
+  height: auto;
+  margin-top: 2px;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 30px rgba(245,200,66,0.20)) drop-shadow(0 10px 28px rgba(0,0,0,0.45));
+  animation: heroLogoIn 0.9s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+@keyframes heroLogoIn {
+  from { opacity: 0; transform: translateY(-14px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero-header .lead { grid-column: 1 / -1; grid-row: 2; }
+
 /* ═══════════════════════ TERMINAL ═══════════════════════ */
 .full-span { grid-column: 1 / -1; }
 
@@ -1359,6 +1388,17 @@ body::before {
 
   .page-header { margin-bottom: 32px; }
 
+  .hero-header { grid-template-columns: 1fr; }
+  .hero-logo {
+    grid-column: 1;
+    grid-row: 1;
+    width: 132px;
+    justify-self: start;
+    margin-bottom: 10px;
+  }
+  .hero-headline { grid-column: 1; grid-row: 2; }
+  .hero-header .lead { grid-column: 1; grid-row: 3; }
+
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
 
   .card-grid-2,
@@ -1524,9 +1564,12 @@ body::before {
 
     <!-- ═══════════════ OVERVIEW ═══════════════ -->
     <section class="section active" id="section-overview">
-      <div class="page-header">
-        <div class="section-tag">Overview</div>
-        <h1>What Makes HustleIQ<br>a <em>$10 Billion Company</em></h1>
+      <div class="page-header hero-header">
+        <div class="hero-headline">
+          <div class="section-tag">Overview</div>
+          <h1>What Makes HustleIQ<br>a <em>$10 Billion Company</em></h1>
+        </div>
+        <img class="hero-logo" src="logo/logo_full.png" alt="HustleIQ — gold HQ monogram with HUSTLEIQ wordmark" width="753" height="614">
         <p class="lead">HustleIQ is not a productivity tool. It is the world's first <strong style="color:var(--white)">Entrepreneurial Operating System (EOS)</strong> — a data infrastructure layer for 1.1 billion gig workers, freelancers, and micro-founders who collectively generate $5.4 trillion annually, yet remain entirely underserved by enterprise-grade intelligence. We are building the Bloomberg Terminal for the hustle economy.</p>
       </div>
 

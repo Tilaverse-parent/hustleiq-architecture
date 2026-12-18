@@ -166,7 +166,8 @@ hustleiq-architecture/
 │
 ├── index.html          # Main application — complete single-file web app
 ├── logo/               # Brand assets
-│   ├── logo_primary.png      # Full vertical lockup (hero / social card)
+│   ├── logo_primary.png      # Original full lockup, dark background (social cards)
+│   ├── logo_full.png         # Full lockup, transparent background (site hero)
 │   ├── logo_horizontal.png   # Horizontal lockup (monogram + wordmark)
 │   ├── logo_icon.png         # Transparent HQ monogram (UI + sidebar)
 │   └── favicon.png           # Browser tab / touch icon
