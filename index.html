@@ -10,6 +10,15 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04060f">
 <title>HustleIQ Ultra — $10B Architecture Blueprint</title>
+<link rel="icon" type="image/png" href="logo/favicon.png">
+<link rel="apple-touch-icon" href="logo/favicon.png">
+<meta property="og:image" content="logo/logo_primary.png">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="HustleIQ — gold HQ monogram logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HustleIQ Ultra Architecture — $10B Blueprint">
+<meta name="twitter:image" content="logo/logo_primary.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -88,10 +97,20 @@ body::before {
   font-family: 'Syne', sans-serif;
   font-size: 18px;
   font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 9px;
   background: linear-gradient(90deg, var(--electric), var(--gold));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+.topnav-logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(245,200,66,0.3));
 }
 
 .hamburger {
@@ -149,6 +168,14 @@ body::before {
   padding: 32px 28px 24px;
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
+}
+
+.sidebar-logo-img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 0 14px rgba(245,200,66,0.28));
 }
 
 .sidebar-logo h2 {
@@ -1133,7 +1160,7 @@ body::before {
 
 <!-- ══════════ MOBILE TOP NAV ══════════ -->
 <nav class="topnav" aria-label="Mobile navigation">
-  <div class="topnav-brand">HustleIQ</div>
+  <div class="topnav-brand"><img class="topnav-logo" src="logo/logo_icon.png" alt="">HustleIQ</div>
   <div class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
     <span></span><span></span><span></span>
   </div>
@@ -1150,6 +1177,7 @@ body::before {
   <!-- ══════════ SIDEBAR ══════════ -->
   <aside class="sidebar" id="sidebar" aria-label="Section navigation">
     <div class="sidebar-logo">
+      <img class="sidebar-logo-img" src="logo/logo_icon.png" alt="HustleIQ logo" width="56" height="56">
       <h2>HustleIQ Ultra</h2>
       <div class="logo-sub"><span class="live-dot"></span>Architecture Blueprint v3.0</div>
     </div>

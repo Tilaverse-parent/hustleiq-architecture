@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo/logo_primary.png" alt="HustleIQ" width="440">
+</p>
+
 # HustleIQ Ultra Architecture
 ### The $10B Blueprint — Entrepreneurial Intelligence Platform
 
@@ -158,6 +162,11 @@ npx serve . -p 3000
 hustleiq-architecture/
 │
 ├── index.html          # Main application — complete single-file web app
+├── logo/               # Brand assets
+│   ├── logo_primary.png      # Full vertical lockup (hero / social card)
+│   ├── logo_horizontal.png   # Horizontal lockup (monogram + wordmark)
+│   ├── logo_icon.png         # Transparent HQ monogram (UI + sidebar)
+│   └── favicon.png           # Browser tab / touch icon
 ├── vercel.json         # Vercel deployment configuration + security headers
 ├── package.json        # Project metadata + local dev server script
 ├── .gitignore          # Standard Node/OS ignore patterns
