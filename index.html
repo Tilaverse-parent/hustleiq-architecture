@@ -10,6 +10,15 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04060f">
 <title>HustleIQ Ultra — $10B Architecture Blueprint</title>
+<link rel="icon" type="image/png" href="logo/favicon.png">
+<link rel="apple-touch-icon" href="logo/favicon.png">
+<meta property="og:image" content="logo/logo_primary.png">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="HustleIQ — gold HQ monogram logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HustleIQ Ultra Architecture — $10B Blueprint">
+<meta name="twitter:image" content="logo/logo_primary.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -88,10 +97,20 @@ body::before {
   font-family: 'Syne', sans-serif;
   font-size: 18px;
   font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 9px;
   background: linear-gradient(90deg, var(--electric), var(--gold));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+.topnav-logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(245,200,66,0.3));
 }
 
 .hamburger {
@@ -149,6 +168,14 @@ body::before {
   padding: 32px 28px 24px;
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
+}
+
+.sidebar-logo-img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 0 14px rgba(245,200,66,0.28));
 }
 
 .sidebar-logo h2 {
@@ -1062,6 +1089,275 @@ body::before {
   box-shadow: var(--glow);
 }
 
+/* ═══════════════════════ HERO LOGO ═══════════════════════ */
+.hero-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 40px;
+  align-items: start;
+}
+
+.hero-headline { grid-column: 1; grid-row: 1; min-width: 0; }
+
+.hero-logo {
+  grid-column: 2;
+  grid-row: 1;
+  width: clamp(150px, 19vw, 245px);
+  height: auto;
+  margin-top: 2px;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 30px rgba(245,200,66,0.20)) drop-shadow(0 10px 28px rgba(0,0,0,0.45));
+  animation: heroLogoIn 0.9s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+@keyframes heroLogoIn {
+  from { opacity: 0; transform: translateY(-14px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero-header .lead { grid-column: 1 / -1; grid-row: 2; }
+
+/* ═══════════════════════ TERMINAL ═══════════════════════ */
+.full-span { grid-column: 1 / -1; }
+
+.table-scroll { overflow-x: auto; margin-bottom: 8px; }
+
+.term-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 720px;
+}
+
+.term-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+  background: var(--bg3);
+}
+
+.term-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--dim);
+  vertical-align: middle;
+}
+
+.term-table td:first-child { color: var(--white); }
+.term-table tbody tr { transition: background 0.15s; }
+.term-table tbody tr:hover td { background: rgba(0,229,255,0.03); }
+.term-table .up { color: var(--green); font-weight: 600; }
+.term-table .down { color: var(--coral); font-weight: 600; }
+.term-table .sym { font-family: 'JetBrains Mono', monospace; color: var(--electric); font-weight: 600; font-size: 11px; letter-spacing: 1px; }
+.term-table .hhs-cell { color: var(--gold); font-weight: 700; }
+
+.breadth-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.breadth-bar .bc {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: 1px solid;
+}
+
+.bc-adv { color: var(--green); background: rgba(0,230,118,0.07); border-color: rgba(0,230,118,0.25); }
+.bc-unc { color: var(--dim);   background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); }
+.bc-dec { color: var(--coral); background: rgba(255,95,87,0.07); border-color: rgba(255,95,87,0.25); }
+
+.mini-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.mini-metric {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.mm-lbl { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.mm-val { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); line-height: 1; }
+.mm-val.gold { color: var(--gold); }
+.mm-val.green { color: var(--green); }
+.mm-sub { font-size: 10px; color: var(--muted); margin-top: 6px; }
+.mm-sub.up { color: var(--green); }
+
+.tape-feed {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 0;
+}
+
+.tape-row {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 12px;
+  transition: background 0.15s;
+}
+
+.tape-row:last-child { border-bottom: none; }
+.tape-row:hover { background: rgba(0,229,255,0.02); }
+.tape-time { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); flex-shrink: 0; width: 40px; }
+
+.tape-cat {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid;
+  flex-shrink: 0;
+  min-width: 96px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.tape-text { color: var(--dim); line-height: 1.5; }
+
+.c-demand      { color: var(--electric); border-color: rgba(0,229,255,0.3);   background: rgba(0,229,255,0.06); }
+.c-competitor  { color: #a988ff;         border-color: rgba(169,136,255,0.3); background: rgba(169,136,255,0.06); }
+.c-funding     { color: var(--gold);     border-color: rgba(245,200,66,0.3);  background: rgba(245,200,66,0.06); }
+.c-sector      { color: var(--green);    border-color: rgba(0,230,118,0.3);   background: rgba(0,230,118,0.06); }
+.c-macro       { color: var(--white);    border-color: rgba(240,244,255,0.2); background: rgba(240,244,255,0.05); }
+.c-opportunity { color: var(--electric); border-color: rgba(0,229,255,0.3);   background: rgba(0,229,255,0.06); }
+.c-performance { color: var(--green);    border-color: rgba(0,230,118,0.3);   background: rgba(0,230,118,0.06); }
+.c-network     { color: #a988ff;         border-color: rgba(169,136,255,0.3); background: rgba(169,136,255,0.06); }
+.c-regulatory  { color: var(--coral);    border-color: rgba(255,95,87,0.3);   background: rgba(255,95,87,0.06); }
+
+.queue-list {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 0;
+}
+
+.queue-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 15px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.15s;
+}
+
+.queue-row:last-child { border-bottom: none; }
+.queue-row:hover { background: rgba(0,229,255,0.02); }
+.queue-rank { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: var(--gold); width: 34px; flex-shrink: 0; }
+.queue-body { flex: 1; min-width: 0; }
+.queue-title { font-size: 13px; color: var(--white); margin-bottom: 8px; line-height: 1.4; }
+.queue-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.qm {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.qm-impact  { color: var(--electric); border-color: rgba(0,229,255,0.3);   background: rgba(0,229,255,0.06); }
+.qm-conf    { color: var(--green);         border-color: rgba(0,230,118,0.3);  background: rgba(0,230,118,0.06); }
+.qm-horizon { color: #a988ff;             border-color: rgba(169,136,255,0.3); background: rgba(169,136,255,0.06); }
+
+.cmd-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #060a14;
+  border: 1px solid rgba(0,229,255,0.3);
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  margin-top: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  box-shadow: inset 0 0 24px rgba(0,229,255,0.05);
+  flex-wrap: wrap;
+}
+
+.cmd-prompt { color: var(--electric); font-size: 15px; font-weight: 600; }
+.cmd-code { color: var(--gold); font-size: 15px; font-weight: 700; letter-spacing: 3px; }
+.cmd-go { color: var(--green); font-size: 11px; border: 1px solid rgba(0,230,118,0.4); padding: 3px 9px; border-radius: 3px; background: rgba(0,230,118,0.06); }
+.cmd-hint { color: var(--muted); font-size: 9px; letter-spacing: 2px; margin-left: auto; }
+
+.fn-list { list-style: none; margin-top: 14px; }
+.fn-list li {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 11px;
+  color: var(--dim);
+  align-items: baseline;
+  line-height: 1.45;
+}
+.fn-list li:last-child { border-bottom: none; }
+
+.fn-code {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--electric);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 54px;
+  text-align: center;
+  flex-shrink: 0;
+  letter-spacing: 1px;
+}
+
+.wf-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  margin-top: 22px;
+}
+
+.wf-step {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.wf-arrow { color: var(--muted); font-size: 14px; }
+
 /* ═══════════════════════ RESPONSIVE ═══════════════════════ */
 @media (max-width: 1024px) {
   .two-col  { grid-template-columns: 1fr; }
@@ -1092,6 +1388,17 @@ body::before {
 
   .page-header { margin-bottom: 32px; }
 
+  .hero-header { grid-template-columns: 1fr; }
+  .hero-logo {
+    grid-column: 1;
+    grid-row: 1;
+    width: 132px;
+    justify-self: start;
+    margin-bottom: 10px;
+  }
+  .hero-headline { grid-column: 1; grid-row: 2; }
+  .hero-header .lead { grid-column: 1; grid-row: 3; }
+
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
 
   .card-grid-2,
@@ -1113,6 +1420,16 @@ body::before {
 
   .rev-table { font-size: 11px; }
   .rev-table th, .rev-table td { padding: 10px 12px; }
+
+  .term-table { font-size: 11px; min-width: 640px; }
+  .term-table th, .term-table td { padding: 10px 12px; }
+  .tape-row { flex-wrap: wrap; gap: 8px; }
+  .tape-text { flex-basis: 100%; }
+  .tape-cat { min-width: 0; }
+  .queue-row { flex-wrap: wrap; gap: 10px; }
+  .cmd-hint { margin-left: 0; flex-basis: 100%; }
+  .wf-strip { gap: 8px; }
+  .wf-step { font-size: 10px; letter-spacing: 1.5px; }
 }
 
 @media (max-width: 480px) {
@@ -1133,7 +1450,7 @@ body::before {
 
 <!-- ══════════ MOBILE TOP NAV ══════════ -->
 <nav class="topnav" aria-label="Mobile navigation">
-  <div class="topnav-brand">HustleIQ</div>
+  <div class="topnav-brand"><img class="topnav-logo" src="logo/logo_icon.png" alt="">HustleIQ</div>
   <div class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
     <span></span><span></span><span></span>
   </div>
@@ -1150,6 +1467,7 @@ body::before {
   <!-- ══════════ SIDEBAR ══════════ -->
   <aside class="sidebar" id="sidebar" aria-label="Section navigation">
     <div class="sidebar-logo">
+      <img class="sidebar-logo-img" src="logo/logo_icon.png" alt="HustleIQ logo" width="56" height="56">
       <h2>HustleIQ Ultra</h2>
       <div class="logo-sub"><span class="live-dot"></span>Architecture Blueprint v3.0</div>
     </div>
@@ -1172,6 +1490,14 @@ body::before {
       <a class="nav-link" onclick="showSection('product')" data-section="product">
         <span class="nav-icon">◑</span>
         Core Modules
+      </a>
+
+      <div class="nav-section-label">Product Surface</div>
+
+      <a class="nav-link" onclick="showSection('terminal')" data-section="terminal">
+        <span class="nav-icon">⌘</span>
+        The Terminal
+        <span class="nav-badge green-badge">LIVE</span>
       </a>
 
       <div class="nav-section-label">Technical</div>
@@ -1238,9 +1564,12 @@ body::before {
 
     <!-- ═══════════════ OVERVIEW ═══════════════ -->
     <section class="section active" id="section-overview">
-      <div class="page-header">
-        <div class="section-tag">Overview</div>
-        <h1>What Makes HustleIQ<br>a <em>$10 Billion Company</em></h1>
+      <div class="page-header hero-header">
+        <div class="hero-headline">
+          <div class="section-tag">Overview</div>
+          <h1>What Makes HustleIQ<br>a <em>$10 Billion Company</em></h1>
+        </div>
+        <img class="hero-logo" src="logo/logo_full.png" alt="HustleIQ — gold HQ monogram with HUSTLEIQ wordmark" width="753" height="614">
         <p class="lead">HustleIQ is not a productivity tool. It is the world's first <strong style="color:var(--white)">Entrepreneurial Operating System (EOS)</strong> — a data infrastructure layer for 1.1 billion gig workers, freelancers, and micro-founders who collectively generate $5.4 trillion annually, yet remain entirely underserved by enterprise-grade intelligence. We are building the Bloomberg Terminal for the hustle economy.</p>
       </div>
 
@@ -1504,31 +1833,33 @@ body::before {
             <div class="hhs-update">Updated 2 minutes ago</div>
             <div class="hhs-dims">
               <div class="dim-row">
-                <span class="dim-name">Financial Health (30%)</span>
-                <div class="dim-bar-wrap"><div class="dim-bar bar-gold" style="width:82%"></div></div>
-                <span class="dim-score">82</span>
-              </div>
-              <div class="dim-row">
-                <span class="dim-name">Market Momentum (25%)</span>
-                <div class="dim-bar-wrap"><div class="dim-bar bar-cyan" style="width:74%"></div></div>
-                <span class="dim-score">74</span>
-              </div>
-              <div class="dim-row">
-                <span class="dim-name">Operational Efficiency (20%)</span>
-                <div class="dim-bar-wrap"><div class="dim-bar bar" style="width:68%;background:var(--electric)"></div></div>
-                <span class="dim-score">68</span>
-              </div>
-              <div class="dim-row">
-                <span class="dim-name">Founder Fitness (15%)</span>
-                <div class="dim-bar-wrap"><div class="dim-bar bar-green" style="width:86%"></div></div>
+                <span class="dim-name">Revenue Quality (30%)</span>
+                <div class="dim-bar-wrap"><div class="dim-bar bar-gold" style="width:86%"></div></div>
                 <span class="dim-score">86</span>
               </div>
               <div class="dim-row">
-                <span class="dim-name">Funding Readiness (10%)</span>
-                <div class="dim-bar-wrap"><div class="dim-bar" style="width:61%;height:100%;background:var(--muted);border-radius:2px;"></div></div>
-                <span class="dim-score">61</span>
+                <span class="dim-name">Market Position (25%)</span>
+                <div class="dim-bar-wrap"><div class="dim-bar bar-cyan" style="width:78%"></div></div>
+                <span class="dim-score">78</span>
+              </div>
+              <div class="dim-row">
+                <span class="dim-name">Unit Economics (20%)</span>
+                <div class="dim-bar-wrap"><div class="dim-bar bar" style="width:91%;background:var(--electric)"></div></div>
+                <span class="dim-score">91</span>
+              </div>
+              <div class="dim-row">
+                <span class="dim-name">Risk Posture (15%)</span>
+                <div class="dim-bar-wrap"><div class="dim-bar bar" style="width:58%;background:var(--coral);border-radius:2px;"></div></div>
+                <span class="dim-score">58</span>
+              </div>
+              <div class="dim-row">
+                <span class="dim-name">Execution Velocity (10%)</span>
+                <div class="dim-bar-wrap"><div class="dim-bar bar-green" style="width:74%"></div></div>
+                <span class="dim-score">74</span>
               </div>
             </div>
+            <div class="hhs-update" style="color:var(--dim);letter-spacing:0.4px;">88th percentile · Δ30D +4.2 · Forecast conf 84% · Risk 34/100 · Freshness: live</div>
+            <div class="hhs-update" style="color:var(--electric);line-height:1.7;letter-spacing:0.3px;">AI READ: Unit economics lead the score; risk posture is the binding constraint. Client concentration is the fastest lever.</div>
           </div>
           <div class="tech-pills" style="margin-top:16px;">
             <span class="tech-pill tp-gold">Proprietary Algorithm</span>
@@ -1571,6 +1902,610 @@ body::before {
       </div>
     </section>
 
+    <!-- ═══════════════ TERMINAL ═══════════════ -->
+    <section class="section" id="section-terminal">
+      <div class="page-header">
+        <div class="section-tag">Product Surface</div>
+        <h1>The HustleIQ<br><em>Terminal</em></h1>
+        <p class="lead">The flagship surface: a Bloomberg-style, command-driven terminal that turns every intelligence module into a live panel. Seven panels, one screen, one command bar — this is where 1.1 billion hustlers watch their market move.</p>
+      </div>
+
+      <div class="callout gold">
+        <strong>Reference Implementation:</strong> The live prototype at <code style="color:var(--gold);background:var(--bg3);padding:2px 8px;border-radius:2px;">https://hustle-iq-prototype.vercel.app/</code> ships panels 01–07 exactly as specified below — indices, tickers, signal taxonomy, and function codes in this section mirror the built product. The architecture exists to take that prototype from demo to global, multi-tenant scale.
+      </div>
+
+      <div class="section-header">
+        <span class="sh-tag">Panel Map</span>
+        <span class="sh-title">Seven Panels, One Screen</span>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="card">
+          <span class="card-icon">📊</span>
+          <div class="card-title">01 — Global Hustle Indices</div>
+          <div class="card-desc">Real-time composite market data for the hustle economy: the HQX500 global headline plus sector, funding-flow, FX, demand, HHS, and risk indices. A breadth bar reads advancing / unchanged / declining across 10 sectors — the tape of the entire $5.4T gig economy in a single glance.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-cyan">9 Indices</span>
+            <span class="tech-pill tp-cyan">10-Sector Breadth</span>
+            <span class="tech-pill tp-cyan">WS Tick Stream</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🖥️</span>
+          <div class="card-title">02 — Active Venture Monitor</div>
+          <div class="card-desc">Click any watchlist row to load the active security: monthly revenue vs AI forecast, active clients, gross margin, HHS — plus model output in one line: 24-month ARR, break-even month, and end-of-plan cash. Every bar is a TFT forecast with calibrated confidence.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-gold">TFT Forecast</span>
+            <span class="tech-pill tp-gold">ARR · Break-Even · Cash</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🩺</span>
+          <div class="card-title">03 — Business Health (HHS)</div>
+          <div class="card-desc">Composite score 0–100 with percentile, 30-day delta, forecast confidence, risk score, and data freshness — plus the five-dimension breakdown and a plain-English <em>AI Read</em> that names the binding constraint and the single fastest lever.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-gold">0–100 · 88th Pct</span>
+            <span class="tech-pill tp-gold">Δ30D</span>
+            <span class="tech-pill tp-gold">AI Read</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">⭐</span>
+          <div class="card-title">04 — Venture Watchlist</div>
+          <div class="card-desc">Multi-venture portfolio with tickers, stage (IDEA → MVP → PILOT → EARLY REV → LIVE), HHS, 30-day delta, and trend — starred ventures pinned to the top. One user, many hustles; one screen, every venture. Click a row to make it the active security.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-cyan">Multi-Venture</span>
+            <span class="tech-pill tp-cyan">Tickers + Stages</span>
+            <span class="tech-pill tp-cyan">Starred Pinning</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">📡</span>
+          <div class="card-title">05 — Live Intelligence Tape</div>
+          <div class="card-desc">Time-stamped signal firehose — 287 signals ingested today across nine taxonomies: DEMAND · COMPETITOR · FUNDING · SECTOR · MACRO · OPPORTUNITY · PERFORMANCE · NETWORK · REGULATORY. The raw feed that feeds the indices, the scores, and the action queue.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-green">9 Taxonomies</span>
+            <span class="tech-pill tp-green">287+/day</span>
+            <span class="tech-pill tp-green">Sub-Second WS</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🤖</span>
+          <div class="card-title">06 — AI Action Queue</div>
+          <div class="card-desc">Auto-ranked next-best-actions, each scored IMPACT × CONF × horizon (14D / 30D) with a projected monetary gain. The queue re-scores itself as new tape signals land — 9 actions live, top expected gain ₦150,000/mo, last re-score 07:44.</div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-purple">Auto-Ranked</span>
+            <span class="tech-pill tp-purple">Impact × Conf</span>
+            <span class="tech-pill tp-purple">Re-Scored 6-Hourly</span>
+          </div>
+        </div>
+
+        <div class="card gold-card full-span">
+          <span class="card-icon">⌘</span>
+          <div class="card-title">07 — Function Launchpad</div>
+          <div class="card-desc">The command layer. Type a function code + <code style="color:var(--green);background:var(--bg3);padding:1px 6px;border-radius:2px;">&lt;GO&gt;</code> — or click — to invoke any of 14 integrated functions across 4 workflow stages. Everything the terminal can do is one short code away; the keyboard path and the API path are the same contract.</div>
+          <div class="cmd-bar">
+            <span class="cmd-prompt">&gt;</span>
+            <span class="cmd-code">SCAN</span>
+            <span class="cmd-go">&lt;GO&gt;</span>
+            <span class="cmd-hint">TYPE CODE + &lt;GO&gt; · 14 INTEGRATED FUNCTIONS · 4 STAGES</span>
+          </div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-gold">14 Functions</span>
+            <span class="tech-pill tp-gold">4 Stages</span>
+            <span class="tech-pill tp-gold">Keyboard-First</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════ PANEL 01 — INDICES ══════════ -->
+      <div class="section-header" style="margin-top:48px;">
+        <span class="sh-tag">Panel 01 · Market Data</span>
+        <span class="sh-title">Global Hustle Indices</span>
+      </div>
+
+      <div class="breadth-bar">
+        <span>Index Breadth · 10 Sectors</span>
+        <span class="bc bc-adv">8 Advancing</span>
+        <span class="bc bc-unc">1 Unchanged</span>
+        <span class="bc bc-dec">1 Declining</span>
+        <span style="margin-left:auto;color:var(--muted)">Composite re-valued every 60s · Ticks pushed &lt;1s</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="term-table">
+          <thead>
+            <tr>
+              <th>Index / Signal</th>
+              <th>Last</th>
+              <th>CHG%</th>
+              <th>30D</th>
+              <th>Composition Methodology</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="sym">HQX500</span> — Global Hustle</td>
+              <td>2,841.62</td>
+              <td class="up">+1.24%</td>
+              <td class="up">+6.81%</td>
+              <td>Cap-weighted composite of tracked venture revenue momentum</td>
+            </tr>
+            <tr>
+              <td><span class="sym">AIDXS</span> — AI Services Idx</td>
+              <td>247.02</td>
+              <td class="up">+4.19%</td>
+              <td class="up">+11.34%</td>
+              <td>AI-enabled service ventures, revenue-weighted</td>
+            </tr>
+            <tr>
+              <td><span class="sym">SMEA</span> — SME Automation Idx</td>
+              <td>184.16</td>
+              <td class="up">+2.48%</td>
+              <td class="up">+7.92%</td>
+              <td>No-code / automation ventures, volume-weighted</td>
+            </tr>
+            <tr>
+              <td><span class="sym">AFGE</span> — Africa Gig Economy</td>
+              <td>1,291.36</td>
+              <td class="up">+0.87%</td>
+              <td class="up">+3.41%</td>
+              <td>African gig + micro-founder revenue basket (NG, KE, GH, ZA)</td>
+            </tr>
+            <tr>
+              <td><span class="sym">FUND30</span> — Funding Flow / 30D</td>
+              <td>48.22 $M</td>
+              <td class="up">+12.54%</td>
+              <td class="up">+18.20%</td>
+              <td>Rolling 30-day matched capital across marketplace + grants</td>
+            </tr>
+            <tr>
+              <td><span class="sym">NGNUSD</span> — FX</td>
+              <td>1,483.37</td>
+              <td class="down">−0.26%</td>
+              <td class="down">−1.94%</td>
+              <td>Official + NAFEM rate blend, USD tooling exposure flag</td>
+            </tr>
+            <tr>
+              <td><span class="sym">SMED</span> — SME Demand Index</td>
+              <td>87.34</td>
+              <td class="up">+3.38%</td>
+              <td class="up">+9.12%</td>
+              <td>Search + marketplace demand signals across 20+ sources</td>
+            </tr>
+            <tr>
+              <td><span class="sym">HHSC</span> — HHS Composite</td>
+              <td>77.96</td>
+              <td class="up">+2.15%</td>
+              <td class="up">+4.63%</td>
+              <td>Population-weighted mean Hustle Health Score, live cohort</td>
+            </tr>
+            <tr>
+              <td><span class="sym">RISK</span> — Risk Sentiment</td>
+              <td>34.23</td>
+              <td class="down">−1.72%</td>
+              <td class="down">−5.31%</td>
+              <td>Inverted composite: failure, concentration &amp; macro stress</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ══════════ PANEL 02 — VENTURE MONITOR ══════════ -->
+      <div class="section-header" style="margin-top:48px;">
+        <span class="sh-tag">Panel 02 · Active Security</span>
+        <span class="sh-title">Venture Monitor — WAUT</span>
+      </div>
+
+      <div class="mini-metrics">
+        <div class="mini-metric">
+          <div class="mm-lbl">Monthly Revenue</div>
+          <div class="mm-val">₦450.0K</div>
+          <div class="mm-sub up">+12.40% MoM</div>
+        </div>
+        <div class="mini-metric">
+          <div class="mm-lbl">Active Clients</div>
+          <div class="mm-val">10</div>
+          <div class="mm-sub">vs 12 target</div>
+        </div>
+        <div class="mini-metric">
+          <div class="mm-lbl">Gross Margin</div>
+          <div class="mm-val green">92%</div>
+          <div class="mm-sub up">+4.00 pts</div>
+        </div>
+        <div class="mini-metric">
+          <div class="mm-lbl">HHS Score</div>
+          <div class="mm-val gold">78</div>
+          <div class="mm-sub">Strong momentum</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Revenue: Actual vs AI Forecast (₦000)</div>
+        <div style="margin-top:16px;"><svg viewBox="0 0 660 172" style="width:100%;height:auto;display:block;" role="img" aria-label="Monthly revenue actual versus forecast">
+<line x1="46" y1="140.0" x2="642" y2="140.0" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+<text x="38" y="143.5" text-anchor="end" fill="#4a5578" font-size="9" font-family="JetBrains Mono,monospace">0</text>
+<line x1="46" y1="109.3" x2="642" y2="109.3" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+<text x="38" y="112.8" text-anchor="end" fill="#4a5578" font-size="9" font-family="JetBrains Mono,monospace">120K</text>
+<line x1="46" y1="78.6" x2="642" y2="78.6" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+<text x="38" y="82.1" text-anchor="end" fill="#4a5578" font-size="9" font-family="JetBrains Mono,monospace">240K</text>
+<line x1="46" y1="47.8" x2="642" y2="47.8" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+<text x="38" y="51.3" text-anchor="end" fill="#4a5578" font-size="9" font-family="JetBrains Mono,monospace">360K</text>
+<line x1="46" y1="17.1" x2="642" y2="17.1" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+<text x="38" y="20.6" text-anchor="end" fill="#4a5578" font-size="9" font-family="JetBrains Mono,monospace">480K</text>
+<rect x="53.0" y="111.8" width="16" height="28.2" fill="#f5c842" opacity="0.75" rx="1"/>
+<rect x="72.0" y="109.3" width="16" height="30.7" fill="#00e5ff" rx="1"/>
+<text x="71.0" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">JAN</text>
+<rect x="102.7" y="101.6" width="16" height="38.4" fill="#f5c842" opacity="0.75" rx="1"/>
+<rect x="121.7" y="97.8" width="16" height="42.2" fill="#00e5ff" rx="1"/>
+<text x="120.7" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">FEB</text>
+<rect x="152.3" y="92.6" width="16" height="47.4" fill="#f5c842" opacity="0.75" rx="1"/>
+<rect x="171.3" y="91.4" width="16" height="48.6" fill="#00e5ff" rx="1"/>
+<text x="170.3" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">MAR</text>
+<rect x="202.0" y="82.4" width="16" height="57.6" fill="#f5c842" opacity="0.75" rx="1"/>
+<rect x="221.0" y="78.6" width="16" height="61.4" fill="#00e5ff" rx="1"/>
+<text x="220.0" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">APR</text>
+<rect x="251.7" y="74.7" width="16" height="65.3" fill="#f5c842" opacity="0.75" rx="1"/>
+<rect x="270.7" y="73.4" width="16" height="66.6" fill="#00e5ff" rx="1"/>
+<text x="269.7" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">MAY</text>
+<rect x="301.3" y="65.8" width="16" height="74.2" fill="#f5c842" opacity="0.75" rx="1"/>
+<rect x="320.3" y="63.2" width="16" height="76.8" fill="#00e5ff" rx="1"/>
+<text x="319.3" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">JUN</text>
+<rect x="351.0" y="56.8" width="16" height="83.2" fill="#f5c842" opacity="0.75" rx="1"/>
+<rect x="370.0" y="54.2" width="16" height="85.8" fill="#00e5ff" rx="1"/>
+<text x="369.0" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">JUL</text>
+<rect x="400.7" y="49.1" width="16" height="90.9" fill="#f5c842" opacity="0.75" rx="1"/>
+<rect x="419.7" y="45.3" width="16" height="94.7" fill="#00e5ff" rx="1"/>
+<text x="418.7" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">AUG</text>
+<rect x="450.3" y="40.2" width="16" height="99.8" fill="#f5c842" opacity="0.75" rx="1"/>
+<text x="468.3" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">SEP</text>
+<rect x="500.0" y="32.5" width="16" height="107.5" fill="#f5c842" opacity="0.75" rx="1"/>
+<text x="518.0" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">OCT</text>
+<rect x="549.7" y="24.8" width="16" height="115.2" fill="#f5c842" opacity="0.75" rx="1"/>
+<text x="567.7" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">NOV</text>
+<rect x="599.3" y="17.1" width="16" height="122.9" fill="#f5c842" opacity="0.75" rx="1"/>
+<text x="617.3" y="156" text-anchor="middle" fill="#4a5578" font-size="8" letter-spacing="0.5" font-family="JetBrains Mono,monospace">DEC</text>
+<line x1="46" y1="140" x2="642" y2="140" stroke="rgba(255,255,255,0.15)"/>
+</svg></div>
+        <div class="tech-pills">
+          <span class="tech-pill tp-cyan">■ Actual</span>
+          <span class="tech-pill tp-gold">■ TFT Forecast</span>
+          <span class="tech-pill tp-white">Model output · 24M ARR ₦16.95M · Break-even M2 · End cash ₦21.98M</span>
+        </div>
+      </div>
+
+      <!-- ══════════ PANEL 04 — WATCHLIST ══════════ -->
+      <div class="section-header" style="margin-top:48px;">
+        <span class="sh-tag">Panel 04 · Portfolio</span>
+        <span class="sh-title">Venture Watchlist — 4 Starred</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="term-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Ticker</th>
+              <th>Venture</th>
+              <th>Stage</th>
+              <th>HHS</th>
+              <th>Δ30D</th>
+              <th>Trend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--gold)">★</td>
+              <td><span class="sym">WAUT</span></td>
+              <td>WhatsApp Automation for SMEs</td>
+              <td>EARLY REV</td>
+              <td class="hhs-cell">78</td>
+              <td class="up">+12.4%</td>
+              <td class="up">↗</td>
+            </tr>
+            <tr>
+              <td style="color:var(--gold)">★</td>
+              <td><span class="sym">ARES</span></td>
+              <td>AI Resume &amp; Career Ops</td>
+              <td>IDEA</td>
+              <td class="hhs-cell">71</td>
+              <td class="up">+8.1%</td>
+              <td class="up">↗</td>
+            </tr>
+            <tr>
+              <td style="color:var(--gold)">★</td>
+              <td><span class="sym">SOLR</span></td>
+              <td>Solar Paygo Micro-Install</td>
+              <td>PILOT</td>
+              <td class="hhs-cell">66</td>
+              <td class="up">+6.2%</td>
+              <td class="up">↗</td>
+            </tr>
+            <tr>
+              <td style="color:var(--gold)">★</td>
+              <td><span class="sym">CLOU</span></td>
+              <td>Cloud Kitchen — Benin City</td>
+              <td>EARLY REV</td>
+              <td class="hhs-cell">62</td>
+              <td class="down">−3.4%</td>
+              <td class="down">↘</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td><span class="sym">DGTL</span></td>
+              <td>Notion Template Marketplace</td>
+              <td>LIVE</td>
+              <td class="hhs-cell">74</td>
+              <td class="up">+4.8%</td>
+              <td class="up">↗</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td><span class="sym">LOCO</span></td>
+              <td>Local SEO for African SMEs</td>
+              <td>LIVE</td>
+              <td class="hhs-cell">69</td>
+              <td class="up">+9.6%</td>
+              <td class="up">↗</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td><span class="sym">STEM</span></td>
+              <td>STEM Tutoring Collective</td>
+              <td>PILOT</td>
+              <td class="hhs-cell">64</td>
+              <td class="up">+2.1%</td>
+              <td class="up">↗</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td><span class="sym">MICR</span></td>
+              <td>Micro-SaaS Invoice Tracker</td>
+              <td>MVP</td>
+              <td class="hhs-cell">59</td>
+              <td class="down">−1.2%</td>
+              <td class="down">↘</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ══════════ PANEL 05 — INTELLIGENCE TAPE ══════════ -->
+      <div class="section-header" style="margin-top:48px;">
+        <span class="sh-tag">Panel 05 · Signal Firehose</span>
+        <span class="sh-title">Live Intelligence Tape</span>
+      </div>
+
+      <div class="breadth-bar">
+        <span>287 Signals Ingested Today</span>
+        <span class="bc bc-adv">9 Taxonomies</span>
+        <span class="bc bc-unc">20+ Sources</span>
+        <span style="margin-left:auto;color:var(--muted)">Deduped · Entity-extracted · Severity-tagged</span>
+      </div>
+
+      <div class="tape-feed">
+        <div class="tape-row">
+          <span class="tape-time">14:32</span>
+          <span class="tape-cat c-demand">DEMAND</span>
+          <span class="tape-text">SME WhatsApp automation search intent +340% in 30 days</span>
+        </div>
+        <div class="tape-row">
+          <span class="tape-time">13:58</span>
+          <span class="tape-cat c-competitor">COMPETITOR</span>
+          <span class="tape-text">ZAPIT cuts setup fee 18% to ₦78K, adds free template tier</span>
+        </div>
+        <div class="tape-row">
+          <span class="tape-time">12:41</span>
+          <span class="tape-cat c-funding">FUNDING</span>
+          <span class="tape-text">Lagos SME Fund opens Q1 window — ₦2.5M equity-free</span>
+        </div>
+        <div class="tape-row">
+          <span class="tape-time">11:26</span>
+          <span class="tape-cat c-sector">SECTOR</span>
+          <span class="tape-text">AI-enabled services sector index +4.12% — leads all 10 sectors</span>
+        </div>
+        <div class="tape-row">
+          <span class="tape-time">10:54</span>
+          <span class="tape-cat c-macro">MACRO</span>
+          <span class="tape-text">NGN/USD steady at 1,482; USD tooling exposure flagged</span>
+        </div>
+        <div class="tape-row">
+          <span class="tape-time">09:47</span>
+          <span class="tape-cat c-opportunity">OPPORTUNITY</span>
+          <span class="tape-text">New signal: WhatsApp storefront for traders scores 8.3/10</span>
+        </div>
+        <div class="tape-row">
+          <span class="tape-time">09:12</span>
+          <span class="tape-cat c-performance">PERFORMANCE</span>
+          <span class="tape-text">MRR ₦450K vs ₦420K target — +7.1% variance</span>
+        </div>
+        <div class="tape-row">
+          <span class="tape-time">08:36</span>
+          <span class="tape-cat c-network">NETWORK</span>
+          <span class="tape-text">3 new intro requests from Lagos Automation Pod</span>
+        </div>
+        <div class="tape-row">
+          <span class="tape-time">08:02</span>
+          <span class="tape-cat c-regulatory">REGULATORY</span>
+          <span class="tape-text">NDPA enforcement guidance updated for SME data processors</span>
+        </div>
+      </div>
+
+      <!-- ══════════ PANEL 06 — ACTION QUEUE ══════════ -->
+      <div class="section-header" style="margin-top:48px;">
+        <span class="sh-tag">Panel 06 · Decisions</span>
+        <span class="sh-title">AI Action Queue</span>
+      </div>
+
+      <div class="queue-list">
+        <div class="queue-row">
+          <span class="queue-rank">1)</span>
+          <div class="queue-body">
+            <div class="queue-title">Launch ₦15K/mo maintenance retainer to 10 past clients</div>
+            <div class="queue-meta">
+              <span class="qm qm-impact">IMPACT 92</span>
+              <span class="qm qm-conf">CONF 89%</span>
+              <span class="qm qm-horizon">14D</span>
+            </div>
+          </div>
+        </div>
+        <div class="queue-row">
+          <span class="queue-rank">2)</span>
+          <div class="queue-body">
+            <div class="queue-title">Publish “no-code automation for SMEs Nigeria” content cluster (3 posts)</div>
+            <div class="queue-meta">
+              <span class="qm qm-impact">IMPACT 84</span>
+              <span class="qm qm-conf">CONF 82%</span>
+              <span class="qm qm-horizon">30D</span>
+            </div>
+          </div>
+        </div>
+        <div class="queue-row">
+          <span class="queue-rank">3)</span>
+          <div class="queue-body">
+            <div class="queue-title">Cap anchor-client concentration before it hits 50%</div>
+            <div class="queue-meta">
+              <span class="qm qm-impact">IMPACT 88</span>
+              <span class="qm qm-conf">CONF 94%</span>
+              <span class="qm qm-horizon">30D</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout gold" style="margin-top:20px;">
+        <strong>Queue State:</strong> 9 actions queued · Top expected gain <strong>₦150,000/mo</strong> · Re-scored 07:44 UTC. Ranking formula: <code style="color:var(--electric);background:var(--bg3);padding:2px 8px;border-radius:2px;">rank = impact × confidence × horizon-discount</code> with a risk-constraint overlay that blocks any action breaching concentration or runway limits.
+      </div>
+
+      <!-- ══════════ PANEL 07 — FUNCTION LAUNCHPAD ══════════ -->
+      <div class="section-header" style="margin-top:48px;">
+        <span class="sh-tag">Panel 07 · Command</span>
+        <span class="sh-title">Function Launchpad — 14 Functions</span>
+      </div>
+
+      <div class="card-grid-4">
+        <div class="card">
+          <div class="card-title" style="color:var(--electric)">Discover <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">×4</span></div>
+          <ul class="fn-list">
+            <li><span class="fn-code">SCAN</span> Opportunity scanner — live niche sweep</li>
+            <li><span class="fn-code">IDEA</span> Idea → business model canvas</li>
+            <li><span class="fn-code">TREND</span> Intelligence tape query</li>
+            <li><span class="fn-code">RIVL</span> Competitor radar &amp; pricing moves</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--gold)">Evaluate <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">×2</span></div>
+          <ul class="fn-list">
+            <li><span class="fn-code">SCORE</span> Compute / refresh HHS</li>
+            <li><span class="fn-code">RISK</span> Concentration &amp; runway check</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--green)">Model &amp; Finance <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">×4</span></div>
+          <ul class="fn-list">
+            <li><span class="fn-code">PLAN</span> 30/60/90 strategy roadmap</li>
+            <li><span class="fn-code">FORE</span> TFT revenue forecast</li>
+            <li><span class="fn-code">PRICE</span> Pricing optimizer</li>
+            <li><span class="fn-code">FUND</span> Funding matcher</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:#a988ff">Operate &amp; Connect <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">×4</span></div>
+          <ul class="fn-list">
+            <li><span class="fn-code">AUTO</span> Automation builder</li>
+            <li><span class="fn-code">ACT</span> Action queue — pull top moves</li>
+            <li><span class="fn-code">CONN</span> Bank / WhatsApp data sync</li>
+            <li><span class="fn-code">EMBD</span> API keys &amp; webhooks</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wf-strip">
+        <span class="wf-step">Discover</span><span class="wf-arrow">→</span>
+        <span class="wf-step">Evaluate</span><span class="wf-arrow">→</span>
+        <span class="wf-step">Launch</span><span class="wf-arrow">→</span>
+        <span class="wf-step">Finance</span><span class="wf-arrow">→</span>
+        <span class="wf-step">Manage</span>
+      </div>
+
+      <!-- ══════════ ENGINE ROOM ══════════ -->
+      <div class="section-header" style="margin-top:48px;">
+        <span class="sh-tag">Under the Hood</span>
+        <span class="sh-title">Engine Room — What Powers the Panels</span>
+      </div>
+
+      <div class="card-grid-2">
+        <div class="card">
+          <span class="card-icon">🧮</span>
+          <div class="card-title">Index Composer</div>
+          <div class="card-desc">
+            Computes the HQX500 and its 8 satellite indices from Kafka venture-event streams with Apache Flink windowed aggregation. Re-values the composite every 60 seconds, derives 10-sector breadth from sector sub-composites, and fans out ticks over WebSocket in under 1 second.
+            <br><br>
+            <strong style="color:var(--white)">Storage:</strong> ClickHouse time-series tables (level, chg, breadth) with 90-day hot retention and S3 cold archive.
+          </div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-cyan">Flink Windows</span>
+            <span class="tech-pill tp-cyan">60s Revaluation</span>
+            <span class="tech-pill tp-cyan">ClickHouse TS</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🌊</span>
+          <div class="card-title">Signal Tape Ingestion</div>
+          <div class="card-desc">
+            20+ source connectors (Trends, Reddit firehose, Product Hunt, marketplaces, regulatory feeds) → dedupe within 24h → entity extraction → LLM classifier assigning one of 9 taxonomies + severity → Kafka topic <code style="color:var(--electric);background:var(--bg3);padding:1px 6px;border-radius:2px;">tape.signals</code> → ClickHouse + WS fan-out. End-to-end ingest-to-screen p95 under 800ms.
+            <br><br>
+            <strong style="color:var(--white)">Scale:</strong> hundreds of signals/day at MVP → 10M+/day at 100M users.
+          </div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-green">9 Taxonomies</span>
+            <span class="tech-pill tp-green">LLM Classifier</span>
+            <span class="tech-pill tp-green">p95 &lt; 800ms</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🎯</span>
+          <div class="card-title">Action Ranker</div>
+          <div class="card-desc">
+            Learning-to-rank model over candidate next-best-actions produced by the strategy engine, HHS deltas, and tape signals. Score = expected impact × model confidence × horizon discount (14D weighted over 30D), constrained by a risk overlay (client concentration, runway, FX exposure). Re-runs 6-hourly and immediately on high-severity tape events.
+            <br><br>
+            <strong style="color:var(--white)">Feedback loop:</strong> executed / dismissed outcomes re-train weekly — the queue gets smarter with every user.
+          </div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-purple">Learning-to-Rank</span>
+            <span class="tech-pill tp-purple">EV Scoring</span>
+            <span class="tech-pill tp-purple">Weekly Retrain</span>
+          </div>
+        </div>
+
+        <div class="card gold-card">
+          <span class="card-icon">🔌</span>
+          <div class="card-title">Terminal API</div>
+          <div class="card-desc">
+            One contract serves both the terminal UI and B2B consumers: REST for panel state, WebSocket for ticks and tape. The function registry (14 codes) is exposed identically as <code style="color:var(--gold);background:var(--bg3);padding:1px 6px;border-radius:2px;">POST /terminal/invoke</code>, so any partner can drive the terminal programmatically.
+            <br><br>
+            <strong style="color:var(--white)">Performance:</strong> panel load p95 &lt; 100ms · WS fan-out &lt; 1s · rate limits inherited from the API tier system.
+          </div>
+          <div class="tech-pills">
+            <span class="tech-pill tp-gold">REST + WS</span>
+            <span class="tech-pill tp-gold">p95 &lt; 100ms</span>
+            <span class="tech-pill tp-gold">UI = API</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:24px;">
+        <strong>Why a terminal, not a dashboard:</strong> Bloomberg proved that professionals pay $27K/year for a keyboard-first intelligence surface. The HustleIQ Terminal applies the same interaction model to the hustle economy — dense, live, command-driven — and is the retention engine behind every pricing tier in the Revenue Engine.
+      </div>
+    </section>
+
     <!-- ═══════════════ ARCHITECTURE ═══════════════ -->
     <section class="section" id="section-architecture">
       <div class="page-header">
@@ -1585,6 +2520,7 @@ body::before {
           <div class="layer-label" style="color:var(--electric)">CLIENT</div>
           <div class="layer-content">
             <div class="arch-node node-cyan">Web App<br><small>Next.js 14</small></div>
+            <div class="arch-node node-cyan">HustleIQ Terminal<br><small>Command UI · 7 Panels</small></div>
             <div class="arch-node node-cyan">iOS App<br><small>React Native</small></div>
             <div class="arch-node node-cyan">Android App<br><small>React Native</small></div>
             <div class="arch-node node-cyan">Browser Extension<br><small>Chrome / Firefox</small></div>
@@ -1616,6 +2552,8 @@ body::before {
             <div class="arch-node node-gold">Revenue Optimizer<br><small>FastAPI</small></div>
             <div class="arch-node node-gold">Funding Matcher<br><small>FastAPI</small></div>
             <div class="arch-node node-gold">User Profile API<br><small>FastAPI</small></div>
+            <div class="arch-node node-gold">Terminal API<br><small>REST + WS Fan-out</small></div>
+            <div class="arch-node node-gold">Indices Engine<br><small>Flink Streams</small></div>
           </div>
         </div>
 
@@ -1629,6 +2567,8 @@ body::before {
             <div class="arch-node node-cyan">Opportunity Scorer<br><small>LLM + RAG</small></div>
             <div class="arch-node node-cyan">Market Intelligence<br><small>Web Scraping AI</small></div>
             <div class="arch-node node-cyan">Risk Analyzer<br><small>Ensemble Model</small></div>
+            <div class="arch-node node-cyan">Signal Classifier<br><small>LLM Taxonomy</small></div>
+            <div class="arch-node node-cyan">Action Ranker<br><small>Learning-to-Rank</small></div>
           </div>
         </div>
 
@@ -1758,7 +2698,8 @@ body::before {
           <div class="arch-node node-coral" style="margin-bottom:8px;">Financial Transactions</div>
           <div class="arch-node node-coral" style="margin-bottom:8px;">Market Signals (Web)</div>
           <div class="arch-node node-coral" style="margin-bottom:8px;">Social Trend Data</div>
-          <div class="arch-node node-coral">Banking Data (Plaid)</div>
+          <div class="arch-node node-coral" style="margin-bottom:8px;">Banking Data (Plaid)</div>
+          <div class="arch-node node-coral">Terminal Commands</div>
         </div>
         <div class="pipeline-col">
           <div class="pipeline-col-label">2 — AI Processing</div>
@@ -1766,7 +2707,8 @@ body::before {
           <div class="arch-node node-cyan" style="margin-bottom:8px;">LLM Reasoning Layer</div>
           <div class="arch-node node-cyan" style="margin-bottom:8px;">TFT Forecasting</div>
           <div class="arch-node node-cyan" style="margin-bottom:8px;">Scoring Algorithms</div>
-          <div class="arch-node node-cyan">Embedding + RAG</div>
+          <div class="arch-node node-cyan" style="margin-bottom:8px;">Embedding + RAG</div>
+          <div class="arch-node node-cyan">Learning-to-Rank</div>
         </div>
         <div class="pipeline-col">
           <div class="pipeline-col-label">3 — Intelligence Output</div>
@@ -1774,7 +2716,8 @@ body::before {
           <div class="arch-node node-gold" style="margin-bottom:8px;">Revenue Forecast</div>
           <div class="arch-node node-gold" style="margin-bottom:8px;">Opportunity Rankings</div>
           <div class="arch-node node-gold" style="margin-bottom:8px;">Funding Matches</div>
-          <div class="arch-node node-gold">Action Roadmap</div>
+          <div class="arch-node node-gold" style="margin-bottom:8px;">Action Roadmap</div>
+          <div class="arch-node node-gold">Ranked Action Queue</div>
         </div>
       </div>
 
@@ -1790,7 +2733,9 @@ body::before {
           <div class="card-desc">
             Ensemble model combining gradient boosting (XGBoost) for structured financial data with a fine-tuned transformer for behavioral sequence analysis. Trained on outcome labels from 2M+ ventures — binary (survived/failed at 12 months) and continuous (revenue growth trajectory).
             <br><br>
-            <strong style="color:var(--gold)">Dimension Weights:</strong> Financial Health (30%), Market Momentum (25%), Operational Efficiency (20%), Founder Fitness (15%), Funding Readiness (10%).
+            <strong style="color:var(--gold)">Dimension Weights:</strong> Revenue Quality (30%), Market Position (25%), Unit Economics (20%), Risk Posture (15%), Execution Velocity (10%).
+            <br><br>
+            <strong style="color:var(--white)">Outputs:</strong> composite 0–100, cohort percentile, Δ30D momentum, forecast confidence, risk score, data-freshness stamp, and a plain-English <em>AI Read</em> naming the binding constraint and fastest lever.
             <br><br>
             <strong style="color:var(--white)">Performance:</strong> AUC 0.847 on held-out validation set. 76% accuracy on 12-month survival prediction.
           </div>
@@ -1832,6 +2777,32 @@ body::before {
             Average match quality score: 79% profile alignment on top-5 recommendations.
           </div>
           <span class="card-tag tag-green">Collaborative Filtering</span>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">📡</span>
+          <div class="card-title">Signal Tape Classifier</div>
+          <div class="card-desc">
+            Every ingested signal passes an LLM classifier that assigns one of nine taxonomies (DEMAND · COMPETITOR · FUNDING · SECTOR · MACRO · OPPORTUNITY · PERFORMANCE · NETWORK · REGULATORY), extracts entities (venture, competitor, fund, index, regulator), deduplicates near-identical stories inside a 24-hour window, and attaches severity.
+            <br><br>
+            <strong style="color:var(--white)">Performance:</strong> F1 0.91 on the nine-class taxonomy (500K+ labeled entries). Ingest-to-screen p95 under 800ms via Kafka → ClickHouse → WebSocket.
+            <br><br>
+            <strong style="color:var(--white)">Feeds:</strong> the Live Intelligence Tape panel, index re-valuation, HHS market-momentum features, and Action Queue candidates.
+          </div>
+          <span class="card-tag tag-cyan">LLM Taxonomy + Dedupe</span>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🤖</span>
+          <div class="card-title">Action Ranker</div>
+          <div class="card-desc">
+            Learning-to-rank model over candidate next-best-actions generated by the strategy engine, HHS deltas, and tape signals. Score = expected impact × model confidence × horizon discount (14D weighted over 30D), gated by a risk-constraint overlay that blocks actions breaching client-concentration, runway, or FX limits.
+            <br><br>
+            <strong style="color:var(--white)">Cadence:</strong> full re-rank every 6 hours + immediate re-rank on high-severity tape events.
+            <br><br>
+            <strong style="color:var(--white)">Feedback loop:</strong> executed / dismissed outcomes re-train weekly — offline NDCG@5 = 0.78, and the top-3 actions historically capture 62% of realized value.
+          </div>
+          <span class="card-tag tag-purple">Learning-to-Rank</span>
         </div>
       </div>
     </section>
@@ -1877,7 +2848,7 @@ body::before {
         <div class="api-item">
           <span class="api-method method-get">GET</span>
           <span class="api-path">/health-score/{venture_id}</span>
-          <span class="api-desc">Current composite HHS with all dimension scores</span>
+          <span class="api-desc">Composite HHS + dimension scores, percentile, Δ30D, forecast confidence, AI Read</span>
         </div>
         <div class="api-item">
           <span class="api-method method-post">POST</span>
@@ -1945,11 +2916,102 @@ body::before {
       </div>
 
       <div class="api-group">
+        <div class="api-group-label">Market Data &amp; Indices</div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/indices</span>
+          <span class="api-desc">All live hustle indices — last, chg%, 30D (HQX500, sector, funding, FX, demand, HHS, risk)</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/indices/{symbol}</span>
+          <span class="api-desc">Single index detail, history, and composition methodology</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/indices/breadth</span>
+          <span class="api-desc">Sector breadth — advancing / unchanged / declining across 10 sectors</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-ws">WS</span>
+          <span class="api-path">/indices/stream</span>
+          <span class="api-desc">Sub-second index tick stream — 60s composite revaluation pushed live</span>
+        </div>
+      </div>
+
+      <div class="api-group">
+        <div class="api-group-label">Intelligence Tape</div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/tape</span>
+          <span class="api-desc">Paginated signal feed — filter by taxonomy, severity, venture, or time window</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/tape/stats</span>
+          <span class="api-desc">Ingestion counters — signals today, breakdown by 9 taxonomies, active sources</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-ws">WS</span>
+          <span class="api-path">/tape/stream</span>
+          <span class="api-desc">Live signal firehose — entity-extracted, deduped, severity-tagged</span>
+        </div>
+      </div>
+
+      <div class="api-group">
+        <div class="api-group-label">AI Action Queue</div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/actions/queue</span>
+          <span class="api-desc">Auto-ranked actions — impact, confidence, horizon, expected monetary gain</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/actions/{id}/execute</span>
+          <span class="api-desc">Mark action executed — feeds the ranker's weekly feedback loop</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/actions/{id}/dismiss</span>
+          <span class="api-desc">Dismiss with reason — retrains per-user action preferences</span>
+        </div>
+      </div>
+
+      <div class="api-group">
+        <div class="api-group-label">Terminal &amp; Portfolio</div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/terminal/functions</span>
+          <span class="api-desc">Function registry — 14 codes across 4 workflow stages</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/terminal/invoke</span>
+          <span class="api-desc">Execute a function code (SCAN · SCORE · FORE · FUND · ACT …)</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/watchlist</span>
+          <span class="api-desc">Tracked ventures with tickers, stages, HHS, and Δ30D deltas</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/watchlist</span>
+          <span class="api-desc">Add or remove a venture from the watchlist</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/ventures/{ticker}/monitor</span>
+          <span class="api-desc">Active venture monitor — KPIs, actual vs forecast, model output (ARR, break-even, cash)</span>
+        </div>
+      </div>
+
+      <div class="api-group">
         <div class="api-group-label">Webhooks — Event Subscriptions</div>
         <div class="api-item">
           <span class="api-method method-post">POST</span>
           <span class="api-path">/webhooks/subscribe</span>
-          <span class="api-desc">Subscribe to platform events: hustle.score.updated · opportunity.new_top10 · funding.match_found · revenue.milestone_hit</span>
+          <span class="api-desc">Subscribe to platform events: hustle.score.updated · opportunity.new_top10 · funding.match_found · revenue.milestone_hit · tape.signal_high_impact · action.queued</span>
         </div>
         <div class="api-item">
           <span class="api-method method-get">GET</span>
@@ -2086,14 +3148,14 @@ body::before {
         <div class="card">
           <div class="card-title" style="color:var(--dim)">Free</div>
           <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--white);margin:8px 0 16px">$0<span style="font-size:14px;font-family:'JetBrains Mono',monospace;color:var(--muted)">/mo</span></div>
-          <div class="card-desc">5 opportunity signals/day · Basic HHS score · AI Advisor 10 msgs/mo · 1 active hustle tracked · Community access</div>
+          <div class="card-desc">5 signals/day (tape + opportunities) · Delayed global indices · Basic HHS score · AI Advisor 10 msgs/mo · 1 active hustle tracked · Community access</div>
           <div class="card-tag tag-cyan" style="margin-top:16px">Acquisition</div>
         </div>
         <div class="card gold-card">
           <div style="font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">Most Popular</div>
           <div class="card-title" style="color:var(--gold)">Pro</div>
           <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--gold);margin:8px 0 16px">$29<span style="font-size:14px;font-family:'JetBrains Mono',monospace;color:var(--muted)">/mo</span></div>
-          <div class="card-desc">Unlimited signals · Full HHS + forecasting · AI Advisor unlimited · 5 hustles · Funding matcher · Revenue optimizer · Automation builder</div>
+          <div class="card-desc">Unlimited signals · Full HHS + forecasting · AI Action Queue · Live indices + tape · AI Advisor unlimited · 5 hustles · Funding matcher · Revenue optimizer · Automation builder</div>
           <div class="card-tag tag-gold" style="margin-top:16px">Core Revenue</div>
         </div>
         <div class="card">
@@ -2354,8 +3416,9 @@ body::before {
           <div class="timeline-title">Foundation &amp; MVP</div>
           <div class="timeline-target">↗ Target: 500 paying users · $15K MRR · $2M raised</div>
           <ul class="timeline-items">
-            <li>Ship MVP: Command Dashboard + Opportunity Engine + Business Model Generator (3 core modules)</li>
+            <li>Ship MVP: HustleIQ Terminal (command dashboard + 7 panels) + Opportunity Engine + Business Model Generator (3 core modules)</li>
             <li>Deploy HHS v1 (rule-based composite score, pre-ML) with 5 dimensions live</li>
+            <li>Global Hustle Indices v1 (HQX500 + 9 satellite indices) and Live Intelligence Tape with the 9-category signal taxonomy</li>
             <li>100 closed beta users from Nigerian startup ecosystem. Weekly NPS measurement, obsessive iteration</li>
             <li>Raise $2M pre-seed from operator angels — target ex-Stripe, Notion, Figma, Paystack founders</li>
             <li>Engineering team: 4 engineers (2 backend, 1 frontend, 1 ML). Total team: 8</li>
@@ -2371,6 +3434,7 @@ body::before {
           <ul class="timeline-items">
             <li>Launch HHS v2 — ML-powered scoring on first 10K real venture data points</li>
             <li>Launch Predictive Revenue Model (TFT) — first moat feature no competitor has</li>
+            <li>Terminal v2: Venture Watchlist, Active Venture Monitor, AI Action Queue + Function Launchpad GA (14 functions, 4 stages)</li>
             <li>Open waitlist → 10,000+ user growth via LinkedIn/Twitter creator community strategy</li>
             <li>Raise $8M Seed. Hire to 15: 8 engineers, 3 AI/ML, 2 growth, 2 ops</li>
             <li>Begin enterprise sales conversations with 10 African banks and 5 US accelerators</li>
@@ -2607,7 +3671,7 @@ window.addEventListener('scroll', updateScrollProgress, { passive: true });
 // ══════════════════════════════════
 function routeFromHash() {
   const hash = window.location.hash.replace('#', '');
-  const validSections = ['overview','market','product','architecture','aistack','api','revenue','moat','competition','risks','roadmap','team'];
+  const validSections = ['overview','market','product','terminal','architecture','aistack','api','revenue','moat','competition','risks','roadmap','team'];
   if (hash && validSections.includes(hash)) {
     showSection(hash);
   }

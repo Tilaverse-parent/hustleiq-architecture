@@ -1,9 +1,15 @@
+<p align="center">
+  <img src="logo/logo_primary.png" alt="HustleIQ" width="440">
+</p>
+
 # HustleIQ Ultra Architecture
 ### The $10B Blueprint — Entrepreneurial Intelligence Platform
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/hustleiq-architecture)
 
 > A comprehensive, interactive architecture blueprint documenting the technical and business design of HustleIQ — the world's first Entrepreneurial Operating System targeting 1.1 billion gig workers globally.
+
+**Live prototype:** [hustle-iq-prototype.vercel.app](https://hustle-iq-prototype.vercel.app/) — the built HustleIQ Terminal (7 panels) this architecture is specified against.
 
 ---
 
@@ -14,6 +20,7 @@ This repository contains the full architecture documentation for HustleIQ, prese
 - **Business Overview** — market opportunity, thesis, and investment case
 - **Market Analysis** — TAM/SAM/SOM breakdown, geographic markets, sizing model
 - **Core Modules** — all 6 product modules with specifications
+- **The Terminal** — the Bloomberg-style product surface: 7 panels (global hustle indices, venture monitor, HHS, watchlist, live intelligence tape, AI action queue, function launchpad), engine-room specs, and the 14-function command registry
 - **System Architecture** — 7-layer production architecture diagram
 - **AI Intelligence Stack** — model specifications, pipeline design, performance benchmarks
 - **API Design** — full RESTful + WebSocket API specification with 20+ endpoints
@@ -158,6 +165,12 @@ npx serve . -p 3000
 hustleiq-architecture/
 │
 ├── index.html          # Main application — complete single-file web app
+├── logo/               # Brand assets
+│   ├── logo_primary.png      # Original full lockup, dark background (social cards)
+│   ├── logo_full.png         # Full lockup, transparent background (site hero)
+│   ├── logo_horizontal.png   # Horizontal lockup (monogram + wordmark)
+│   ├── logo_icon.png         # Transparent HQ monogram (UI + sidebar)
+│   └── favicon.png           # Browser tab / touch icon
 ├── vercel.json         # Vercel deployment configuration + security headers
 ├── package.json        # Project metadata + local dev server script
 ├── .gitignore          # Standard Node/OS ignore patterns
@@ -251,6 +264,7 @@ The visual system uses CSS custom properties for consistent theming:
 | `overview` | What is HustleIQ | Overview |
 | `market` | Market Opportunity | Market Opportunity |
 | `product` | Core Modules | Core Modules |
+| `terminal` | The Terminal | The Terminal |
 | `architecture` | System Architecture | System Architecture |
 | `aistack` | AI Intelligence Stack | AI Intelligence Stack |
 | `api` | API Design | API Design |
